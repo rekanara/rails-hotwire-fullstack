@@ -1,0 +1,6 @@
+<% page_title t(".title") %>
+<h1 class="mb-6 text-lg font-semibold text-slate-900"><%= t(".title") %></h1>
+<%= form_with url: password_path(params[:token]), method: :put, class: "space-y-4" do |f| %>
+  <%= render "shared/password_fields", f:, errors: @errors %>
+  <%= f.submit t(".submit"), class: "w-full" %>
+<% end %>

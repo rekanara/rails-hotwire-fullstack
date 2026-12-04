@@ -1,0 +1,47 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t("account.profiles.show.title"), subtitle: current_user.email) %>
+<%= render "account/tabs" %>
+<div class="space-y-6">
+  <%= render CardComponent.new(title: t(".title"), description: t(".description"), padded: false) do |card| %>
+    <% card.with_actions do %>
+      <% if @sessions.size > 1 %>
+        <%= button_to t(".revoke_others"), others_account_sessions_path, method: :delete,
+              form: { data: { turbo_confirm: t("common.are_you_sure") } },
+              class: "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50" %>
+      <% end %>
+    <% end %>
+    <ul class="divide-y divide-slate-100">
+      <% @sessions.each do |s| %>
+        <li id="<%= dom_id(s) %>" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <div>
+            <p class="text-sm font-medium text-slate-900">
+              <%= s.device_label || t(".unknown_device") %>
+              <% if s.id == Current.session_id %><%= render BadgeComponent.new(tone: :info).with_content(t(".current")) %><% end %>
+            </p>
+            <p class="text-xs text-slate-500"><%= s.ip_address %> · <%= t(".last_active") %> <%= time_ago(s.last_used_at) %> · <%= t(".signed_in") %> <%= timestamp(s.created_at) %></p>
+          </div>
+          <%= button_to t(".revoke"), account_session_path(s), method: :delete, class: "text-sm link",
+                form: { data: { turbo_confirm: t("common.are_you_sure") } } %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= render CardComponent.new(title: t(".devices"), description: t(".devices_hint"), padded: false) do %>
+    <% if @devices.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @devices.each do |device| %>
+          <li id="<%= dom_id(device) %>" class="flex items-center justify-between gap-3 px-5 py-4">
+            <div>
+              <p class="text-sm font-medium text-slate-900"><%= device.label %></p>
+              <p class="text-xs text-slate-500"><%= t(".registered") %> <%= timestamp(device.created_at) %></p>
+            </div>
+            <%= button_to t(".remove"), account_device_path(device), method: :delete, class: "text-sm link" %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <%= render EmptyStateComponent.new(title: t(".no_devices"), icon: "bell") %>
+    <% end %>
+  <% end %>
+</div>

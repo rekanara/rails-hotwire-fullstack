@@ -1,0 +1,50 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: current_user.email) %>
+<%= render "account/tabs" %>
+<div class="grid gap-6 lg:grid-cols-2">
+  <%= render CardComponent.new(title: t(".profile")) do %>
+    <%= form_with model: @user, url: account_profile_path, method: :patch, class: "space-y-4" do |f| %>
+      <div class="flex items-center gap-4">
+        <%= render AvatarComponent.new(user: current_user, size: :lg) %>
+        <div class="flex-1">
+          <%= f.field :avatar, as: :file_field, accept: ImageValidator::TYPES.join(","), hint: t(".avatar_hint"), class: "file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-2 file:py-1" %>
+        </div>
+      </div>
+      <%= f.field :full_name, required: true, maxlength: 100, autocomplete: "name" %>
+      <%= f.field :locale, as: :select, choices: User::LOCALES.map { [ t("locales.#{it}"), it ] } %>
+      <%= f.check :notification_push_enabled, hint: t(".push_hint") %>
+      <div class="flex items-center gap-3">
+        <%= f.submit t("common.save") %>
+        <% if current_user.avatar.attached? %>
+          <%= link_to t(".remove_avatar"), avatar_account_profile_path, data: { turbo_method: :delete, turbo_confirm: t("common.are_you_sure") }, class: "text-sm link" %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <div class="space-y-6">
+    <%= render CardComponent.new(title: t(".email")) do %>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-sm font-medium text-slate-900"><%= current_user.email %></p>
+          <% if current_user.email_verified_at %>
+            <%= render BadgeComponent.new(tone: :success).with_content(t(".verified")) %>
+          <% else %>
+            <%= render BadgeComponent.new(tone: :warning).with_content(t(".unverified")) %>
+          <% end %>
+        </div>
+        <% unless current_user.email_verified_at %>
+          <%= button_to t(".send_verification"), email_verifications_path, class: "text-sm link" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= render CardComponent.new(title: t(".change_password"), description: t(".change_password_hint")) do %>
+      <%= form_with url: account_password_path, method: :patch, class: "space-y-4" do |f| %>
+        <%= f.field :current_password, as: :password_field, label: t(".current_password"), required: true, autocomplete: "current-password" %>
+        <%= render "shared/password_fields", f:, errors: (@user.errors if @user.errors.any?) %>
+        <%= f.submit t(".update_password") %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

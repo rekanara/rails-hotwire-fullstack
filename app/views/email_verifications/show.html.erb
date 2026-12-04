@@ -1,0 +1,5 @@
+<% page_title t(".title") %>
+<h1 class="mb-1 text-lg font-semibold text-slate-900"><%= t(".title") %></h1>
+<p class="mb-6 text-sm text-slate-600"><%= t(".intro") %></p>
+<%= button_to t(".submit"), email_verification_path(params[:token]), method: :patch,
+      class: "w-full rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700" %>

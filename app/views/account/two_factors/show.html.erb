@@ -1,0 +1,57 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t("account.profiles.show.title"), subtitle: current_user.email) %>
+<%= render "account/tabs" %>
+<div class="grid gap-6 lg:grid-cols-2">
+  <%= render CardComponent.new(title: t(".title"), description: t(".description")) do %>
+    <% if @two_factor&.enabled? %>
+      <p class="mb-4 flex items-center gap-2 text-sm">
+        <%= render BadgeComponent.new(tone: :success).with_content(t(".enabled")) %>
+        <span class="text-slate-600"><%= t(".since", date: l(@two_factor.enabled_at, format: :short)) %></span>
+      </p>
+      <p class="text-sm text-slate-600"><%= t(".remaining", count: @remaining) %></p>
+    <% elsif @two_factor %>
+      <p class="mb-4 text-sm text-slate-600"><%= t(".scan") %></p>
+      <%= render "shared/two_factor_setup", two_factor: @two_factor %>
+      <%= form_with url: account_two_factor_path, method: :patch, class: "space-y-4" do |f| %>
+        <%= f.field :code, label: t("two_factor_challenges.show.code"), required: true, inputmode: "numeric", pattern: "[0-9]{6}",
+              maxlength: 6, autocomplete: "one-time-code" %>
+        <%= f.submit t(".confirm") %>
+      <% end %>
+    <% else %>
+      <p class="mb-4 text-sm text-slate-600"><%= current_user.role.require_two_factor ? t(".required") : t(".off") %></p>
+      <%= button_to t(".start"), account_two_factor_path, class: "rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700" %>
+    <% end %>
+  <% end %>
+
+  <% if @backup_codes.present? %>
+    <%= render CardComponent.new(title: t(".backup_codes"), description: t(".backup_codes_once")) do %>
+      <div data-controller="clipboard" data-clipboard-copied-value="<%= t('common.copied') %>">
+        <ul data-clipboard-target="source" class="grid grid-cols-2 gap-2 font-mono text-sm" id="backup-codes">
+          <% @backup_codes.each do |code| %><li class="rounded bg-slate-100 px-2 py-1 text-center"><%= code %></li><% end %>
+        </ul>
+        <button type="button" class="mt-3 text-sm link" data-clipboard-target="button" data-action="clipboard#copy"><%= t("common.copy") %></button>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @two_factor&.enabled? %>
+    <%= render CardComponent.new(title: t(".manage")) do %>
+      <%= form_with url: backup_codes_account_two_factor_path, class: "space-y-3" do |f| %>
+        <%= f.field :current_password, as: :password_field, label: t("account.profiles.show.current_password"), required: true,
+              id: "backup_current_password", autocomplete: "current-password" %>
+        <%= f.submit t(".regenerate"), variant: :secondary %>
+      <% end %>
+      <hr class="my-5 border-slate-100">
+      <%= form_with url: account_two_factor_path, method: :delete, class: "space-y-3" do |f| %>
+        <%= f.field :current_password, as: :password_field, label: t("account.profiles.show.current_password"), required: true,
+              id: "disable_current_password", autocomplete: "current-password" %>
+        <div class="flex flex-wrap gap-2">
+          <%= f.submit t(".reset"), variant: :secondary, name: "mode", value: "reset" %>
+          <% unless current_user.role.require_two_factor %>
+            <%= f.submit t(".disable"), variant: :danger, name: "mode", value: "disable" %>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

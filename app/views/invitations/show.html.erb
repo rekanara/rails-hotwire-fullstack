@@ -1,0 +1,10 @@
+<% page_title t(".title") %>
+<h1 class="mb-1 text-lg font-semibold text-slate-900"><%= t(".title") %></h1>
+<p class="mb-6 text-sm text-slate-600"><%= t(".intro", email: @user.email) %></p>
+<%= form_with url: invitation_path(params[:token]), method: :patch, class: "space-y-4" do |f| %>
+  <%= f.field :full_name, label: User.human_attribute_name(:full_name), value: params[:full_name] || @user.full_name, required: true,
+        autocomplete: "name", maxlength: 100 %>
+  <% if (name_error = @user.errors.full_messages_for(:full_name).first) %><p class="field-error"><%= name_error %></p><% end %>
+  <%= render "shared/password_fields", f:, errors: @user.errors %>
+  <%= f.submit t(".submit"), class: "w-full" %>
+<% end %>

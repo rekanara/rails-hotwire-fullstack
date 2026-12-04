@@ -1,0 +1,8 @@
+<nav class="mb-6 flex gap-1 border-b border-slate-200" aria-label="<%= t('account.tabs.label') %>">
+  <% [ [ t("account.tabs.profile"), account_profile_path ], [ t("account.tabs.two_factor"), account_two_factor_path ],
+       [ t("account.tabs.sessions"), account_sessions_path ] ].each do |label, path| %>
+    <% current = request.path == path %>
+    <%= link_to label, path, class: "-mb-px border-b-2 px-3 py-2 text-sm font-medium #{current ? 'border-brand-600 text-brand-800' : 'border-transparent text-slate-600 hover:text-slate-900'}",
+          "aria-current": (current ? "page" : nil) %>
+  <% end %>
+</nav>

@@ -1,0 +1,11 @@
+<%# QR code plus the manual key, for enrolling an authenticator app. %>
+<div class="mb-6 flex flex-col items-center gap-3 rounded-md border border-slate-200 bg-slate-50 p-4">
+  <div class="size-48 bg-white p-2 [&_svg]:size-full" role="img" aria-label="<%= t('two_factor.qr_label') %>">
+    <%= sanitize two_factor.qr_svg, tags: %w[svg path rect g], attributes: %w[xmlns viewBox width height d fill stroke shape-rendering version x y] %>
+  </div>
+  <div class="w-full text-center" data-controller="clipboard" data-clipboard-copied-value="<%= t('common.copied') %>">
+    <p class="text-xs text-slate-600"><%= t("two_factor.manual_key") %></p>
+    <code data-clipboard-target="source" class="mt-1 block font-mono text-sm break-all text-slate-900"><%= two_factor.secret.scan(/.{1,4}/).join(" ") %></code>
+    <button type="button" class="mt-1 text-xs link" data-clipboard-target="button" data-action="clipboard#copy"><%= t("common.copy") %></button>
+  </div>
+</div>
