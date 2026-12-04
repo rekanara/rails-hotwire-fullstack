@@ -16,7 +16,7 @@ require "view_component/test_helpers"
 require "capybara/rspec"
 require "webmock/rspec"
 WebMock.disable_net_connect!(allow_localhost: true, allow: [ /127\.0\.0\.1/ ])
-Rails.root.glob("spec/support/**/*.rb").sort.each { require it }
+Rails.root.glob("{spec/support,spec/api/support}/**/*.rb").sort.each { require it }
 
 ActiveRecord::Migration.maintain_test_schema!
 
