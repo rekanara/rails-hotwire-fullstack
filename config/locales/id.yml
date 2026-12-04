@@ -21,8 +21,8 @@ id:
     view_all: Lihat semua
     are_you_sure: Anda yakin?
     ago: "%{time} yang lalu"
-    yes_label: "Ya"
-    no_label: "Tidak"
+    yes_label: Ya
+    no_label: Tidak
     all: Semua
     none: Tidak ada
     back: Kembali
@@ -31,7 +31,7 @@ id:
     navigation: Navigasi utama
     open_menu: Buka menu
     language: Bahasa
-    switch_language: "Ganti ke %{language}"
+    switch_language: Ganti ke %{language}
   nav:
     dashboard: Dasbor
     announcements: Pengumuman
@@ -52,12 +52,12 @@ id:
       jobs: Job
   pagination:
     label: Paginasi
-    summary: "Menampilkan %{from}–%{to} dari %{total}"
+    summary: Menampilkan %{from}–%{to} dari %{total}
     previous: Sebelumnya
     next: Berikutnya
-    page: "Halaman %{page}"
+    page: Halaman %{page}
   errors:
-    page_title: "Galat %{status}"
+    page_title: Galat %{status}
     back_home: Kembali ke dasbor
     codes:
       VALIDATION_ERROR: Validasi gagal
@@ -131,13 +131,16 @@ id:
       api_key:
         name: Nama
         is_active: Aktif
+      app_setting:
+        logo: Logo
+        banner: Banner
     errors:
       messages:
         image_type: harus berupa gambar JPEG, PNG, atau WebP
-        image_size: "maksimal %{max} MB"
+        image_size: maksimal %{max} MB
         system_immutable: tidak dapat diubah pada system role
         unknown_permission: Permission tidak dikenal
-        length_range: "harus %{min}–%{max} karakter"
+        length_range: harus %{min}–%{max} karakter
   activemodel:
     attributes:
       settings:
@@ -160,39 +163,41 @@ id:
         longitude: Bujur
         maintenance_retention_days: Simpan data usang selama (hari)
         push_notifications_enabled: Notifikasi push ke perangkat seluler
+        logo: Logo
+        banner: Banner
   user_import:
     errors:
-      email: "email: email tidak valid"
-      full_name: "fullName: harus 1-100 karakter"
-      role: "role %{role} tidak dikenal"
+      email: 'email: email tidak valid'
+      full_name: 'fullName: harus 1-100 karakter'
+      role: role %{role} tidak dikenal
       taken: email sudah terdaftar
   mailer:
-    button_fallback: "Tombol tidak berfungsi? Salin tautan ini ke browser Anda:"
-    contact: "Butuh bantuan? Hubungi %{email}."
+    button_fallback: 'Tombol tidak berfungsi? Salin tautan ini ke browser Anda:'
+    contact: Butuh bantuan? Hubungi %{email}.
   auth_mailer:
     password_reset_code:
       subject: Kode reset password Anda
       heading: Kode reset password Anda
       paragraph: Masukkan kode ini di aplikasi untuk mengatur ulang password Anda.
-      note: "Kode ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah."
+      note: Kode ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah.
     password_reset_link:
       subject: Atur ulang password Anda
       heading: Atur ulang password Anda
       paragraph: Kami menerima permintaan untuk mengatur ulang password Anda. Gunakan tombol di bawah untuk memilih password baru.
       button: Atur ulang password
-      note: "Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah."
+      note: Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah.
     invite:
-      subject: "Anda diundang ke %{app_name}"
+      subject: Anda diundang ke %{app_name}
       heading: Anda diundang
       paragraph: Akun telah dibuat untuk Anda. Atur password untuk mengaktifkannya lalu masuk.
       button: Atur password Anda
-      note: "Tautan ini berlaku %{expires}. Jika Anda tidak menunggu undangan ini, abaikan email ini."
+      note: Tautan ini berlaku %{expires}. Jika Anda tidak menunggu undangan ini, abaikan email ini.
     verify_email:
       subject: Verifikasi email Anda
       heading: Verifikasi email Anda
       paragraph: Konfirmasi bahwa ini alamat email Anda untuk mengamankan akun Anda.
       button: Verifikasi email
-      note: "Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini."
+      note: Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini.
   auth:
     sign_out: Keluar
     sign_in_required: Silakan masuk untuk melanjutkan.
@@ -229,7 +234,7 @@ id:
     fields:
       new_password: Password baru
       confirmation: Konfirmasi password baru
-      hint: "Minimal %{min} karakter."
+      hint: Minimal %{min} karakter.
     new:
       title: Lupa password?
       intro: Masukkan email Anda dan kami akan mengirim tautan untuk memilih password baru.
@@ -244,7 +249,7 @@ id:
   invitations:
     show:
       title: Terima undangan Anda
-      intro: "Siapkan akun untuk %{email}."
+      intro: Siapkan akun untuk %{email}.
       submit: Aktifkan akun
     update:
       accepted: Akun Anda aktif. Silakan masuk.
@@ -290,14 +295,14 @@ id:
         title: Verifikasi dua langkah
         description: Kode dari aplikasi autentikator diperlukan setiap kali masuk.
         enabled: Aktif
-        since: "sejak %{date}"
+        since: sejak %{date}
         remaining:
           one: Tersisa 1 kode cadangan.
-          other: "Tersisa %{count} kode cadangan."
+          other: Tersisa %{count} kode cadangan.
         scan: Pindai kode QR dengan aplikasi autentikator (Google Authenticator, 1Password, Authy…), lalu masukkan kode yang muncul.
         confirm: Aktifkan
         required: Role Anda mewajibkan verifikasi dua langkah. Siapkan sekarang.
-        "off": Verifikasi dua langkah tidak aktif.
+        'off': Verifikasi dua langkah tidak aktif.
         start: Siapkan verifikasi dua langkah
         backup_codes: Kode cadangan Anda
         backup_codes_once: Setiap kode hanya berlaku sekali. Simpan di tempat aman; kode hanya ditampilkan sekarang.
@@ -352,7 +357,7 @@ id:
   dashboard:
     show:
       title: Dasbor
-      greeting: "Halo, %{name}"
+      greeting: Halo, %{name}
       subtitle: Ringkasan aktivitas terkini.
       users: Pengguna
       active_users: Pengguna aktif
@@ -411,7 +416,7 @@ id:
         apply: Terapkan
         export: Ekspor
         select_all: Pilih semua pengguna di halaman ini
-        select: "Pilih %{name}"
+        select: Pilih %{name}
         name: Nama
         last_login: Terakhir masuk
         created: Dibuat
@@ -448,9 +453,9 @@ id:
       new_import:
         title: Impor pengguna
         subtitle: Buat banyak pengguna dari berkas CSV; masing-masing diundang lewat email.
-        step_template_html: "Unduh %{link} (kolom: email, fullName, role)."
+        step_template_html: 'Unduh %{link} (kolom: email, fullName, role).'
         template: templat CSV
-        step_fill: "Isi hingga %{max} baris. Role harus sama dengan nama role yang ada."
+        step_fill: Isi hingga %{max} baris. Role harus sama dengan nama role yang ada.
         step_upload: Unggah untuk melihat pratinjau setiap baris sebelum dibuat.
         file: Berkas CSV
         preview: Pratinjau
@@ -460,12 +465,12 @@ id:
         another: Pilih berkas lain
         confirm:
           one: Impor 1 pengguna
-          other: "Impor %{count} pengguna"
+          other: Impor %{count} pengguna
         row: Baris
         result: Hasil
         ok: Siap
       create_import:
-        row: "Baris %{row}"
+        row: Baris %{row}
         imported:
           one: 1 pengguna diimpor dan diundang.
           other: "%{count} pengguna diimpor dan diundang."
@@ -487,7 +492,7 @@ id:
       show:
         permissions: Permission
         system_locked: System role selalu memegang semua permission.
-        scope_hint: "\"Hanya data sendiri\" membatasi halaman daftar (seperti log audit) ke entri milik anggota sendiri."
+        scope_hint: '"Hanya data sendiri" membatasi halaman daftar (seperti log audit) ke entri milik anggota sendiri.'
         permission: Permission
         access: Akses
         none: Tanpa akses
@@ -517,3 +522,64 @@ id:
         changes: Perubahan
         show_changes: Lihat perubahan
         empty: Belum ada entri audit.
+        title: Log audit
+        subtitle: Siapa mengubah apa, dan kapan.
+        actor_email: Email pelaku
+        from: Dari
+        to: Sampai
+        export: Ekspor CSV
+    settings:
+      show:
+        title: Pengaturan
+        subtitle: Branding, kontak, dan pengaturan regional.
+        branding: Branding
+        branding_hint: Tampil di sidebar, halaman masuk, dan email.
+        logo: Logo
+        banner: Banner
+        remove: Hapus
+        image_hint: JPEG, PNG, atau WebP, maksimal 5 MB.
+        login_notice_hint: Tampil di atas formulir masuk.
+        contact: Kontak
+        regional: Regional dan pemeliharaan
+      update:
+        saved: Pengaturan disimpan.
+    system:
+      show:
+        title: Status sistem
+        subtitle: Dependensi, job latar belakang, dan integrasi.
+        jobs: Dasbor job
+        cleanup: Jalankan pembersihan
+        cleanup_confirm: Hapus token terpakai, sesi lama, webhook yang sudah diproses, dan notifikasi lama yang sudah dibaca sekarang?
+        app: Aplikasi
+        version: Versi
+        environment: Lingkungan
+        uptime: Waktu aktif
+        checks: Pemeriksaan kesehatan
+        check:
+          database: Basis data
+          queue: Worker job
+          cache: Cache
+          cable: Pembaruan langsung (Action Cable)
+        status:
+          up: Aktif
+          down: Mati
+        queue: Antrean job
+        queue_stats:
+          ready: Siap
+          scheduled: Terjadwal
+          failed: Gagal
+          workers: Worker
+        integrations: Integrasi
+        integration:
+          storage: Penyimpanan file
+          push: Notifikasi push
+          payment: Pembayaran (Midtrans)
+          mailer: Email (SMTP)
+          sentry: Pelacakan error (Sentry)
+        configured: Terkonfigurasi
+        not_configured: Belum dikonfigurasi
+      cleanup:
+        done:
+          one: Pembersihan selesai, 1 data dihapus.
+          other: Pembersihan selesai, %{count} data dihapus.
+        busy: Pembersihan sedang berjalan di worker lain.

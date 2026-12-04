@@ -76,7 +76,7 @@ class SignIn
     raise InvalidCredentials unless user.can_authenticate?
 
     session = Session.start!(user, user_agent: @user_agent, ip: @ip)
-    AuditLog.record("auth.sign_in", "user", user.id, after: { sessionId: session.id, ip: @ip })
+    Current.set(user_id: user.id) { AuditLog.record("auth.sign_in", "user", user.id, after: { sessionId: session.id, ip: @ip }) }
     Result.new(user:, session:, challenge: nil, backup_codes:)
   end
 

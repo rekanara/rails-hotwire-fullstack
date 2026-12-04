@@ -21,8 +21,8 @@ en:
     view_all: View all
     are_you_sure: Are you sure?
     ago: "%{time} ago"
-    yes_label: "Yes"
-    no_label: "No"
+    yes_label: 'Yes'
+    no_label: 'No'
     all: All
     none: None
     back: Back
@@ -31,7 +31,7 @@ en:
     navigation: Main navigation
     open_menu: Open menu
     language: Language
-    switch_language: "Switch to %{language}"
+    switch_language: Switch to %{language}
   nav:
     dashboard: Dashboard
     announcements: Announcements
@@ -52,12 +52,12 @@ en:
       jobs: Jobs
   pagination:
     label: Pagination
-    summary: "Showing %{from}–%{to} of %{total}"
+    summary: Showing %{from}–%{to} of %{total}
     previous: Previous
     next: Next
-    page: "Page %{page}"
+    page: Page %{page}
   errors:
-    page_title: "Error %{status}"
+    page_title: Error %{status}
     back_home: Back to the dashboard
     codes:
       VALIDATION_ERROR: Request validation failed
@@ -131,13 +131,16 @@ en:
       api_key:
         name: Name
         is_active: Active
+      app_setting:
+        logo: Logo
+        banner: Banner
     errors:
       messages:
         image_type: must be a JPEG, PNG or WebP image
-        image_size: "must be %{max} MB or smaller"
+        image_size: must be %{max} MB or smaller
         system_immutable: cannot be changed on a system role
         unknown_permission: Unknown permission
-        length_range: "must be %{min}–%{max} characters"
+        length_range: must be %{min}–%{max} characters
   activemodel:
     attributes:
       settings:
@@ -160,39 +163,41 @@ en:
         longitude: Longitude
         maintenance_retention_days: Keep spent data for (days)
         push_notifications_enabled: Push notifications to mobile devices
+        logo: Logo
+        banner: Banner
   user_import:
     errors:
-      email: "email: invalid email"
-      full_name: "fullName: must be 1-100 characters"
-      role: "unknown role %{role}"
+      email: 'email: invalid email'
+      full_name: 'fullName: must be 1-100 characters'
+      role: unknown role %{role}
       taken: email already exists
   mailer:
-    button_fallback: "Button not working? Copy this link into your browser:"
-    contact: "Need help? Contact %{email}."
+    button_fallback: 'Button not working? Copy this link into your browser:'
+    contact: Need help? Contact %{email}.
   auth_mailer:
     password_reset_code:
       subject: Your password reset code
       heading: Your password reset code
       paragraph: Enter this code in the app to reset your password.
-      note: "This code expires in %{expires}. If you didn't request it, ignore this email; your password stays the same."
+      note: This code expires in %{expires}. If you didn't request it, ignore this email; your password stays the same.
     password_reset_link:
       subject: Reset your password
       heading: Reset your password
       paragraph: We received a request to reset your password. Use the button below to choose a new one.
       button: Reset password
-      note: "This link expires in %{expires}. If you didn't request it, ignore this email; your password stays the same."
+      note: This link expires in %{expires}. If you didn't request it, ignore this email; your password stays the same.
     invite:
-      subject: "You have been invited to %{app_name}"
+      subject: You have been invited to %{app_name}
       heading: You have been invited
       paragraph: An account has been created for you. Set your password to activate it and sign in.
       button: Set your password
-      note: "This link expires in %{expires}. If you weren't expecting this invite, ignore this email."
+      note: This link expires in %{expires}. If you weren't expecting this invite, ignore this email.
     verify_email:
       subject: Verify your email
       heading: Verify your email
       paragraph: Confirm that this is your email address to finish securing your account.
       button: Verify email
-      note: "This link expires in %{expires}. If you didn't request this, ignore this email."
+      note: This link expires in %{expires}. If you didn't request this, ignore this email.
   auth:
     sign_out: Sign out
     sign_in_required: Please sign in to continue.
@@ -229,7 +234,7 @@ en:
     fields:
       new_password: New password
       confirmation: Confirm new password
-      hint: "At least %{min} characters."
+      hint: At least %{min} characters.
     new:
       title: Forgot your password?
       intro: Enter your email and we'll send you a link to choose a new password.
@@ -244,7 +249,7 @@ en:
   invitations:
     show:
       title: Accept your invitation
-      intro: "Set up the account for %{email}."
+      intro: Set up the account for %{email}.
       submit: Activate account
     update:
       accepted: Your account is active. You can sign in now.
@@ -289,15 +294,15 @@ en:
       show:
         title: Two-factor authentication
         description: A code from an authenticator app is needed at every sign-in.
-        enabled: "On"
-        since: "since %{date}"
+        enabled: 'On'
+        since: since %{date}
         remaining:
           one: 1 unused backup code left.
           other: "%{count} unused backup codes left."
         scan: Scan the QR code with an authenticator app (Google Authenticator, 1Password, Authy…), then enter the code it shows.
         confirm: Turn on
         required: Your role requires two-factor authentication. Set it up now.
-        "off": Two-factor authentication is off.
+        'off': Two-factor authentication is off.
         start: Set up two-factor authentication
         backup_codes: Your backup codes
         backup_codes_once: Each code works once. Store them somewhere safe; they are shown only now.
@@ -352,7 +357,7 @@ en:
   dashboard:
     show:
       title: Dashboard
-      greeting: "Hello, %{name}"
+      greeting: Hello, %{name}
       subtitle: Here's what's happening.
       users: Users
       active_users: Active users
@@ -411,7 +416,7 @@ en:
         apply: Apply
         export: Export
         select_all: Select all users on this page
-        select: "Select %{name}"
+        select: Select %{name}
         name: Name
         last_login: Last sign-in
         created: Created
@@ -448,9 +453,9 @@ en:
       new_import:
         title: Import users
         subtitle: Create many users from a CSV file; each one is invited by email.
-        step_template_html: "Download the %{link} (columns: email, fullName, role)."
+        step_template_html: 'Download the %{link} (columns: email, fullName, role).'
         template: CSV template
-        step_fill: "Fill in up to %{max} rows. The role must match an existing role name."
+        step_fill: Fill in up to %{max} rows. The role must match an existing role name.
         step_upload: Upload it to preview every row before anything is created.
         file: CSV file
         preview: Preview
@@ -460,12 +465,12 @@ en:
         another: Choose another file
         confirm:
           one: Import 1 user
-          other: "Import %{count} users"
+          other: Import %{count} users
         row: Row
         result: Result
         ok: Ready
       create_import:
-        row: "Row %{row}"
+        row: Row %{row}
         imported:
           one: 1 user imported and invited.
           other: "%{count} users imported and invited."
@@ -487,7 +492,7 @@ en:
       show:
         permissions: Permissions
         system_locked: System roles always hold every permission.
-        scope_hint: "\"Own records only\" limits list pages (such as the audit log) to the member's own entries."
+        scope_hint: '"Own records only" limits list pages (such as the audit log) to the member''s own entries.'
         permission: Permission
         access: Access
         none: No access
@@ -517,3 +522,64 @@ en:
         changes: Changes
         show_changes: Show changes
         empty: No audit entries.
+        title: Audit log
+        subtitle: Who changed what, and when.
+        actor_email: Actor email
+        from: From
+        to: To
+        export: Export CSV
+    settings:
+      show:
+        title: Settings
+        subtitle: Branding, contact details and regional defaults.
+        branding: Branding
+        branding_hint: Shown in the sidebar, the sign-in page and emails.
+        logo: Logo
+        banner: Banner
+        remove: Remove
+        image_hint: JPEG, PNG or WebP, up to 5 MB.
+        login_notice_hint: Shown above the sign-in form.
+        contact: Contact
+        regional: Regional and maintenance
+      update:
+        saved: Settings saved.
+    system:
+      show:
+        title: System status
+        subtitle: Dependencies, background jobs and integrations.
+        jobs: Jobs dashboard
+        cleanup: Run cleanup now
+        cleanup_confirm: Purge spent tokens, old sessions, processed webhooks and old read notifications now?
+        app: Application
+        version: Version
+        environment: Environment
+        uptime: Uptime
+        checks: Health checks
+        check:
+          database: Database
+          queue: Job worker
+          cache: Cache
+          cable: Live updates (Action Cable)
+        status:
+          up: Up
+          down: Down
+        queue: Job queue
+        queue_stats:
+          ready: Ready
+          scheduled: Scheduled
+          failed: Failed
+          workers: Workers
+        integrations: Integrations
+        integration:
+          storage: File storage
+          push: Push notifications
+          payment: Payments (Midtrans)
+          mailer: Email (SMTP)
+          sentry: Error tracking (Sentry)
+        configured: Configured
+        not_configured: Not configured
+      cleanup:
+        done:
+          one: Cleanup finished, 1 record purged.
+          other: Cleanup finished, %{count} records purged.
+        busy: Cleanup is already running on another worker.

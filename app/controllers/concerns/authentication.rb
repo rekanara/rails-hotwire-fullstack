@@ -45,6 +45,7 @@ module Authentication
     reset_session
     session[:return_to_after_authenticating] = return_to if return_to
     Current.session = user_session
+    I18n.locale = user_session.user.locale # the flash after sign-in speaks their language
     cookies.signed[COOKIE] = { value: user_session.id, expires: Policy::WEB_SESSION_TTL.from_now, httponly: true, same_site: :lax }
   end
 

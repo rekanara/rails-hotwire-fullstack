@@ -1,0 +1,20 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) %>
+<%= render CardComponent.new(padded: false) do %>
+  <%= form_with url: admin_audit_logs_path, method: :get, class: "grid gap-3 border-b border-slate-100 p-4 sm:grid-cols-2 lg:grid-cols-5",
+        data: { controller: "auto-submit", turbo_frame: "audit_logs", turbo_action: "advance" } do |f| %>
+    <%= f.field :q, as: :search_field, label: t(".action"), value: params[:q], placeholder: "user.update", data: { action: "input->auto-submit#submit" } %>
+    <%= f.field :entity_type, as: :select, label: t(".entity"), choices: @entity_types, include_blank: t("common.all"),
+          selected: params[:entity_type], data: { action: "change->auto-submit#submit" } %>
+    <%= f.field :actor, as: :email_field, label: t(".actor_email"), value: params[:actor], data: { action: "change->auto-submit#submit" } %>
+    <%= f.field :from, as: :date_field, label: t(".from"), value: params[:from], data: { action: "change->auto-submit#submit" } %>
+    <%= f.field :to, as: :date_field, label: t(".to"), value: params[:to], data: { action: "change->auto-submit#submit" } %>
+  <% end %>
+  <%= turbo_frame_tag "audit_logs", data: { turbo_action: "advance" } do %>
+    <div class="flex justify-end px-4 py-3">
+      <%= render(ButtonComponent.new(href: admin_audit_logs_path(request.query_parameters.merge(format: :csv)), size: :sm, icon: "download", data: { turbo: false })) { t(".export") } %>
+    </div>
+    <%= render "table", logs: @logs %>
+    <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+  <% end %>
+<% end %>

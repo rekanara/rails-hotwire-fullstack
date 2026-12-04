@@ -40,7 +40,8 @@ RSpec.describe "Signing in", type: :system do
     fill_in "Email", with: user.email
     fill_in "Password", with: AppHelpers::PASSWORD
     click_button "Masuk"
-    expect(page).to have_text("Berhasil masuk.")
-    expect(user.reload.locale).to eq("en") # the account keeps its own choice
+    # The account keeps its own language, and so does the flash.
+    expect(page).to have_text("Signed in.")
+    expect(user.reload.locale).to eq("en")
   end
 end

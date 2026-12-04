@@ -1,0 +1,49 @@
+<% page_title t(".title") %>
+<% app = Rails.configuration.app %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: admin_mission_control_jobs_path, icon: "briefcase")) { t(".jobs") } %>
+    <%= button_to t(".cleanup"), cleanup_admin_system_path, form: { data: { turbo_confirm: t(".cleanup_confirm") } },
+          class: "rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700" %>
+  <% end %>
+<% end %>
+<div class="grid gap-6 lg:grid-cols-3">
+  <%= render CardComponent.new(title: t(".app")) do %>
+    <dl class="space-y-3 text-sm">
+      <div class="flex justify-between"><dt class="text-slate-600"><%= t(".version") %></dt><dd class="font-mono"><%= app.version || "dev" %></dd></div>
+      <div class="flex justify-between"><dt class="text-slate-600"><%= t(".environment") %></dt><dd><%= Rails.env %></dd></div>
+      <div class="flex justify-between"><dt class="text-slate-600"><%= t(".uptime") %></dt><dd><%= distance_of_time_in_words(SystemHealth::STARTED_AT, Time.current) %></dd></div>
+      <div class="flex justify-between"><dt class="text-slate-600">Ruby / Rails</dt><dd class="font-mono"><%= RUBY_VERSION %> / <%= Rails.version %></dd></div>
+    </dl>
+  <% end %>
+  <%= render CardComponent.new(title: t(".checks")) do %>
+    <ul class="space-y-3 text-sm">
+      <% @checks.each do |name, check| %>
+        <li class="flex items-center justify-between" id="check-<%= name %>">
+          <span><%= t(".check.#{name}") %></span>
+          <span class="flex items-center gap-2">
+            <% if check[:latencyMs] %><span class="text-xs text-slate-500"><%= check[:latencyMs] %> ms</span><% end %>
+            <%= status_badge(check[:status], "admin.system.show.status") %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <%= render CardComponent.new(title: t(".queue")) do %>
+    <dl class="grid grid-cols-2 gap-4 text-sm">
+      <% @queue.each do |name, count| %>
+        <div><dt class="text-slate-600"><%= t(".queue_stats.#{name}") %></dt><dd class="text-xl font-semibold"><%= count %></dd></div>
+      <% end %>
+    </dl>
+  <% end %>
+  <%= render CardComponent.new(title: t(".integrations"), class: "lg:col-span-3") do %>
+    <ul class="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
+      <% @integrations.each do |name, value| %>
+        <li class="rounded-md border border-slate-200 p-3">
+          <p class="text-slate-600"><%= t(".integration.#{name}") %></p>
+          <p class="mt-1 font-medium"><%= value.is_a?(String) ? value : (value ? t(".configured") : t(".not_configured")) %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

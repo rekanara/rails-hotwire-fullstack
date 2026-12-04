@@ -1,0 +1,58 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) %>
+<%= form_with model: @settings, scope: :settings, url: admin_settings_path, method: :patch, class: "space-y-6" do |f| %>
+  <%= f.error_summary %>
+  <div class="grid gap-6 lg:grid-cols-2">
+    <%= render CardComponent.new(title: t(".branding"), description: t(".branding_hint")) do %>
+      <div class="space-y-4">
+        <%= f.field :app_name, required: true, maxlength: 100 %>
+        <%= f.field :tagline, maxlength: 150 %>
+        <%= f.field :description, as: :text_area, rows: 3, maxlength: 1000 %>
+        <% %i[logo banner].each do |image| %>
+          <div>
+            <% attachment = AppSetting.instance.public_send(image) %>
+            <% if attachment.attached? %>
+              <div class="mb-2 flex items-center gap-3">
+                <%= image_tag url_for(attachment), alt: t(".#{image}"), class: "h-12 w-auto rounded border border-slate-200 bg-white p-1" %>
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                  <%= check_box_tag "settings[remove_#{image}]", "1", false, class: "size-4 rounded border-slate-300" %> <%= t(".remove") %>
+                </label>
+              </div>
+            <% end %>
+            <%= f.label image, t(".#{image}"), class: "label" %>
+            <%= f.file_field image, accept: ImageValidator::TYPES.join(","), class: "input" %>
+            <p class="hint"><%= t(".image_hint") %></p>
+            <% @settings.errors.full_messages_for(image).each do |m| %><p class="field-error"><%= m %></p><% end %>
+          </div>
+        <% end %>
+        <%= f.field :login_notice, as: :text_area, rows: 2, maxlength: 500, hint: t(".login_notice_hint") %>
+        <%= f.field :email_footer, as: :text_area, rows: 2, maxlength: 1000 %>
+      </div>
+    <% end %>
+    <div class="space-y-6">
+      <%= render CardComponent.new(title: t(".contact")) do %>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <%= f.field :support_email, as: :email_field %>
+          <%= f.field :support_phone, as: :telephone_field, maxlength: 30 %>
+          <%= f.field :address, wrapper_class: "sm:col-span-2", maxlength: 200 %>
+          <%= f.field :district, maxlength: 100 %>
+          <%= f.field :city, maxlength: 100 %>
+          <%= f.field :province, maxlength: 100 %>
+          <%= f.field :country, maxlength: 100 %>
+          <%= f.field :postal_code, maxlength: 20 %>
+          <%= f.field :latitude, as: :number_field, step: "any" %>
+          <%= f.field :longitude, as: :number_field, step: "any" %>
+        </div>
+      <% end %>
+      <%= render CardComponent.new(title: t(".regional")) do %>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <%= f.field :timezone, as: :select, choices: ActiveSupport::TimeZone.all.map { [ it.to_s, it.tzinfo.name ] }.uniq(&:last) %>
+          <%= f.field :currency, maxlength: 3 %>
+          <%= f.field :maintenance_retention_days, as: :number_field, min: 7, max: 3650 %>
+        </div>
+        <div class="mt-4"><%= f.check :push_notifications_enabled %></div>
+      <% end %>
+    </div>
+  </div>
+  <div class="flex justify-end"><%= f.submit t("common.save") %></div>
+<% end %>
