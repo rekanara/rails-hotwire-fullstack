@@ -12,4 +12,5 @@ Rails.application.configure do
   config.active_support.deprecation = :stderr
   config.action_controller.raise_on_missing_callback_actions = true
   config.view_component.previews.paths << Rails.root.join("spec/components/previews").to_s
+  config.view_component.previews.default_layout = "component_preview"
 end

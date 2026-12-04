@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<%# Layout for ViewComponent previews (/rails/view_components): styles and
+    Stimulus, no signed-in chrome. %>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title>Component preview</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag :app %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="bg-slate-50 p-8 text-slate-900"><%= yield %></body>
+</html>
