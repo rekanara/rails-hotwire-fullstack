@@ -1,0 +1,46 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle", url: "#{Rails.configuration.app.app_url}/webhooks/midtrans")) %>
+<%= render CardComponent.new(padded: false) do %>
+  <%= form_with url: admin_webhook_events_path, method: :get, class: "border-b border-slate-100 p-4",
+        data: { controller: "auto-submit", turbo_frame: "webhook_events", turbo_action: "advance" } do |f| %>
+    <%= f.field :status, as: :select, label: t(".status"), include_blank: t("common.all"), selected: params[:status], wrapper_class: "max-w-xs",
+          choices: WebhookEvent::STATUSES.map { [ t("webhook_events.status.#{it}"), it ] }, data: { action: "change->auto-submit#submit" } %>
+  <% end %>
+  <%= turbo_frame_tag "webhook_events" do %>
+    <% if @events.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead><tr><th><%= t(".received_at") %></th><th><%= t(".provider") %></th><th><%= t(".event") %></th><th><%= t(".status") %></th><th><span class="sr-only"><%= t("common.actions") %></span></th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @events.each do |event| %>
+              <tr id="<%= dom_id(event) %>" class="align-top">
+                <td class="whitespace-nowrap"><%= timestamp(event.received_at) %></td>
+                <td><%= event.provider %></td>
+                <td>
+                  <code class="text-xs"><%= event.event_type %></code>
+                  <p class="font-mono text-xs text-slate-500"><%= event.event_key %></p>
+                  <details>
+                    <summary class="cursor-pointer text-xs link"><%= t(".payload") %></summary>
+                    <pre class="mt-2 max-w-md overflow-x-auto rounded bg-slate-50 p-2 text-xs"><%= JSON.pretty_generate(event.payload.except("signature_key")) %></pre>
+                  </details>
+                </td>
+                <td>
+                  <%= status_badge(event.status, "webhook_events.status") %>
+                  <% if event.error %><p class="mt-1 max-w-xs text-xs text-red-700"><%= event.error %></p><% end %>
+                </td>
+                <td class="text-right">
+                  <% if event.status == "failed" %>
+                    <%= button_to t(".replay"), replay_admin_webhook_event_path(event), class: "text-sm link", form: { data: { turbo_frame: "_top" } } %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+    <% else %>
+      <%= render EmptyStateComponent.new(title: t(".empty"), icon: "webhook") %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -606,6 +606,46 @@ id:
         updated: Pengumuman diperbarui.
       destroy:
         deleted: Pengumuman dihapus.
+    webhook_events:
+      index:
+        title: Webhook
+        subtitle: Callback pembayaran yang diterima di %{url}. Yang gagal bisa diputar ulang.
+        status: Status
+        received_at: Diterima
+        provider: Penyedia
+        event: Event
+        payload: Payload
+        replay: Putar ulang
+        empty: Belum ada event webhook.
+      replay:
+        replayed: Event diputar ulang.
+        failed: 'Putar ulang gagal: %{error}'
+    api_keys:
+      index:
+        title: Kunci API
+        subtitle: Kunci untuk pemanggil antar-server. Hanya digest yang disimpan.
+        new: Kunci API baru
+        prefix: Prefiks
+        status: Status
+        active: Aktif
+        disabled: Nonaktif
+        last_used: Terakhir dipakai
+        created: Dibuat
+        empty: Belum ada kunci API.
+        delete_confirm: Hapus kunci ini? Pemanggil yang memakainya langsung berhenti bekerja.
+      new:
+        title: Kunci API baru
+      edit:
+        title: Ubah kunci API
+      created:
+        title: Kunci API dibuat
+        once: Salin kunci sekarang. Kunci tidak akan ditampilkan lagi.
+        secret: Kunci API
+        done: Selesai
+      update:
+        updated: Kunci API diperbarui.
+      destroy:
+        deleted: Kunci API dihapus.
   announcements:
     pinned: Disematkan
     status:
@@ -615,3 +655,9 @@ id:
       title: Pengumuman
       subtitle: Berita dan pemberitahuan dari tim.
       empty: Belum ada pengumuman.
+  webhook_events:
+    status:
+      received: Diterima
+      processing: Diproses
+      processed: Selesai
+      failed: Gagal

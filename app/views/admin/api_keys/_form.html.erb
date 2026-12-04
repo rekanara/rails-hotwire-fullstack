@@ -1,0 +1,8 @@
+<%= form_with model: [ :admin, key ], class: "space-y-4" do |f| %>
+  <%= f.field :name, required: true, maxlength: 100, autofocus: true %>
+  <% if key.persisted? %><%= f.check :is_active %><% end %>
+  <div class="flex justify-end gap-2 pt-2">
+    <%= render(ButtonComponent.new(data: { action: "modal#close" })) { t("common.cancel") } %>
+    <%= f.submit t("common.save") %>
+  </div>
+<% end %>

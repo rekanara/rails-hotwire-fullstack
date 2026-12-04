@@ -1,0 +1,13 @@
+<% page_title t(".title") %>
+<%= render ModalComponent.new(title: t(".title")) do %>
+  <div class="space-y-4" data-controller="clipboard" data-clipboard-copied-value="<%= t('common.copied') %>">
+    <p class="text-sm text-slate-700"><%= t(".once") %></p>
+    <div class="flex gap-2">
+      <input type="text" readonly value="<%= @key.secret %>" class="input font-mono text-xs" data-clipboard-target="source" aria-label="<%= t('.secret') %>" id="api-key-secret">
+      <%= render(ButtonComponent.new(data: { action: "clipboard#copy", clipboard_target: "button" })) { t("common.copy") } %>
+    </div>
+    <div class="flex justify-end">
+      <%= render(ButtonComponent.new(href: admin_api_keys_path, variant: :primary, data: { turbo_frame: "_top" })) { t(".done") } %>
+    </div>
+  </div>
+<% end %>
