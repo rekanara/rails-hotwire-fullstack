@@ -4,7 +4,7 @@ class EmailVerificationsController < ApplicationController
   include LoginThrottle
 
   allow_unauthenticated_access only: %i[show update]
-  throttle_logins only: :update
+  throttle_logins only: %i[update create] # create mails a link
   layout "auth", only: :show
 
   def show
