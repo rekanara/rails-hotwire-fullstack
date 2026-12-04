@@ -14,7 +14,7 @@ class FlashComponent < ApplicationComponent
       tag.div(class: cx("pointer-events-auto flex items-start gap-3 rounded-md border px-4 py-3 text-sm shadow-md", TONES[type]),
               role: type == :alert ? "alert" : "status", data: { controller: "toast" }) do
         safe_join([
-          tag.p(message, class: "flex-1"),
+          tag.p(message, class: "flex-1 whitespace-pre-line"),
           button_tag(render(IconComponent.new("x", size: 16)), type: :button, class: "opacity-70 hover:opacity-100",
             "aria-label": t("common.dismiss"), data: { action: "toast#dismiss" })
         ])

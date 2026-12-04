@@ -1,0 +1,18 @@
+<%= form_with model: [ :admin, user ], class: "space-y-4" do |f| %>
+  <%= f.error_summary %>
+  <% if user.new_record? %>
+    <%= f.field :email, as: :email_field, required: true, autofocus: true %>
+  <% end %>
+  <%= f.field :full_name, required: true, maxlength: 100 %>
+  <%= f.field :role_id, as: :select, choices: roles.map { [ it.name, it.id ] }, include_blank: user.new_record? %>
+  <% if user.new_record? %>
+    <%= f.field :locale, as: :select, choices: User::LOCALES.map { [ t("locales.#{it}"), it ] } %>
+    <%= f.field :password, as: :password_field, hint: t("admin.users.form.password_hint"), autocomplete: "new-password" %>
+  <% elsif user.id != Current.user_id %>
+    <%= f.check :is_active %>
+  <% end %>
+  <div class="flex justify-end gap-2 pt-2">
+    <%= render(ButtonComponent.new(data: { action: "modal#close" })) { t("common.cancel") } %>
+    <%= f.submit t("common.save") %>
+  </div>
+<% end %>

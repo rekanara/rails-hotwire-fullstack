@@ -1,7 +1,7 @@
 # A button, or a link styled as one when `href:` is given.
 #
-#   render ButtonComponent.new(variant: :primary, type: :submit) { "Save" }
-#   render ButtonComponent.new(href: new_admin_user_path, icon: "plus") { "New user" }
+#   render(ButtonComponent.new(variant: :primary, type: :submit)) { "Save" }
+#   render(ButtonComponent.new(href: new_admin_user_path, icon: "plus")) { "New user" }
 class ButtonComponent < ApplicationComponent
   VARIANTS = {
     primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-xs",

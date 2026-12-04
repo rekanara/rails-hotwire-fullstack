@@ -1,0 +1,36 @@
+<% page_title @role.name %>
+<%= render PageHeaderComponent.new(title: @role.name, subtitle: @role.description) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: admin_roles_path)) { t("common.back") } %>
+    <%= render(ButtonComponent.new(href: edit_admin_role_path(@role), data: { turbo_frame: "modal" })) { t("common.edit") } %>
+    <% unless @role.is_system %>
+      <%= button_to t("common.delete"), admin_role_path(@role), method: :delete, form: { data: { turbo_confirm: t("common.are_you_sure") } },
+            class: "rounded-md bg-red-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-red-700" %>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(title: t(".permissions"), description: @role.is_system ? t(".system_locked") : t(".scope_hint"), padded: false) do %>
+  <%= form_with url: admin_role_permissions_path(@role), method: :patch do |f| %>
+    <table class="table">
+      <thead><tr><th><%= t(".permission") %></th><th><%= t(".access") %></th></tr></thead>
+      <tbody class="divide-y divide-slate-100">
+        <% Policy::PERMISSIONS.each do |p| %>
+          <% key = "#{p[:resource]}.#{p[:action]}"; grant = @role.grant_for(key) %>
+          <tr>
+            <td>
+              <label for="<%= "grant_#{key.tr('.', '_')}" %>" class="font-medium text-slate-900"><%= t("permissions.#{p[:resource]}.#{p[:action]}") %></label>
+              <p class="font-mono text-xs text-slate-500"><%= key %></p>
+            </td>
+            <td>
+              <%= select_tag "grants[#{key}]", options_for_select([ [ t(".none"), "" ], [ t("scopes.all"), "all" ], [ t("scopes.self"), "self" ] ], grant&.scope),
+                    id: "grant_#{key.tr('.', '_')}", class: "input w-auto", disabled: @role.is_system %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% unless @role.is_system %>
+      <div class="border-t border-slate-100 px-4 py-3"><%= f.submit t(".save") %></div>
+    <% end %>
+  <% end %>
+<% end %>

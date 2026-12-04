@@ -1,4 +1,7 @@
 id:
+  time:
+    formats:
+      date: "%d %b %Y"
   locales:
     id: Bahasa Indonesia
     en: English
@@ -360,3 +363,157 @@ id:
       activity: Aktivitas terbaru
   audit:
     system: Sistem
+  scopes:
+    all: Semua data
+    self: Hanya data sendiri
+    team: Tim
+  permissions:
+    users:
+      manage: Kelola pengguna
+    roles:
+      manage: Kelola role
+    permissions:
+      view: Lihat permission
+    audit:
+      view: Lihat log audit
+    settings:
+      manage: Kelola pengaturan dan sistem
+    announcements:
+      view: Baca pengumuman
+      manage: Kelola pengumuman
+    webhooks:
+      manage: Kelola webhook
+    apiKeys:
+      manage: Kelola API key
+  users:
+    status:
+      active: Aktif
+      inactive: Nonaktif
+      invited: Diundang
+      deleted: Dihapus
+  admin:
+    users:
+      index:
+        title: Pengguna
+        subtitle: Undang orang, atur role, dan kendalikan akses.
+        import: Impor
+        new: Pengguna baru
+        search_placeholder: Nama atau email
+        role: Role
+        status: Status
+        selected_html: "%{count} dipilih"
+        bulk_action: Aksi massal
+        bulk:
+          activate: Aktifkan
+          deactivate: Nonaktifkan
+          delete: Hapus
+          restore: Pulihkan
+        apply: Terapkan
+        export: Ekspor
+        select_all: Pilih semua pengguna di halaman ini
+        select: "Pilih %{name}"
+        name: Nama
+        last_login: Terakhir masuk
+        created: Dibuat
+        empty: Tidak ada pengguna yang cocok dengan saringan ini.
+      form:
+        password_hint: Kosongkan untuk mengirim undangan lewat email.
+      new:
+        title: Pengguna baru
+      edit:
+        title: Ubah pengguna
+      show:
+        restore: Pulihkan
+        resend_invite: Kirim ulang undangan
+        confirm_delete: Hapus pengguna ini? Sesinya dikeluarkan dan dapat dipulihkan nanti.
+        details: Detail
+        email_verified: Email terverifikasi
+        two_factor: Dua langkah
+        activity: Aktivitas
+      create:
+        invited: Pengguna dibuat dan diundang lewat email.
+        created: Pengguna dibuat.
+      update:
+        updated: Pengguna disimpan.
+      destroy:
+        deleted: Pengguna dihapus. Anda dapat memulihkannya dari saringan Dihapus.
+      restore:
+        restored: Pengguna dipulihkan.
+      invite:
+        sent: Undangan dikirim ulang.
+      bulk:
+        done:
+          one: 1 pengguna diperbarui.
+          other: "%{count} pengguna diperbarui."
+      new_import:
+        title: Impor pengguna
+        subtitle: Buat banyak pengguna dari berkas CSV; masing-masing diundang lewat email.
+        step_template_html: "Unduh %{link} (kolom: email, fullName, role)."
+        template: templat CSV
+        step_fill: "Isi hingga %{max} baris. Role harus sama dengan nama role yang ada."
+        step_upload: Unggah untuk melihat pratinjau setiap baris sebelum dibuat.
+        file: Berkas CSV
+        preview: Pratinjau
+      preview_import:
+        title: Pratinjau impor
+        summary: "%{valid} siap, %{invalid} bermasalah."
+        another: Pilih berkas lain
+        confirm:
+          one: Impor 1 pengguna
+          other: "Impor %{count} pengguna"
+        row: Baris
+        result: Hasil
+        ok: Siap
+      create_import:
+        row: "Baris %{row}"
+        imported:
+          one: 1 pengguna diimpor dan diundang.
+          other: "%{count} pengguna diimpor dan diundang."
+    roles:
+      index:
+        title: Role
+        subtitle: Role menggabungkan permission; setiap pengguna punya satu role.
+        new: Role baru
+        users: Pengguna
+        two_factor: Dua langkah
+        system: Sistem
+        required: Wajib
+      form:
+        two_factor_hint: Anggota wajib menyiapkan aplikasi autentikator saat masuk berikutnya.
+      new:
+        title: Role baru
+      edit:
+        title: Ubah role
+      show:
+        permissions: Permission
+        system_locked: System role selalu memegang semua permission.
+        scope_hint: "\"Hanya data sendiri\" membatasi halaman daftar (seperti log audit) ke entri milik anggota sendiri."
+        permission: Permission
+        access: Akses
+        none: Tanpa akses
+        save: Simpan permission
+      create:
+        created: Role dibuat. Sekarang pilih permission-nya.
+      update:
+        updated: Role disimpan.
+      destroy:
+        deleted: Role dihapus.
+    role_permissions:
+      update:
+        saved: Permission disimpan. Anggota mendapatkannya dalam satu menit.
+    permissions:
+      index:
+        title: Permission
+        subtitle: Katalog didefinisikan di kode (Policy::PERMISSIONS); role yang memberikannya.
+        permission: Permission
+        key: Kunci
+        roles: Dipegang oleh
+    audit_logs:
+      index:
+        time: Waktu
+        actor: Pelaku
+        action: Aksi
+        entity: Entitas
+        changes: Perubahan
+        show_changes: Lihat perubahan
+        empty: Belum ada entri audit.

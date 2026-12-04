@@ -1,0 +1,21 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) %>
+<%= render CardComponent.new(padded: false) do %>
+  <table class="table">
+    <thead><tr><th><%= t(".permission") %></th><th><%= t(".key") %></th><th><%= t(".roles") %></th></tr></thead>
+    <tbody class="divide-y divide-slate-100">
+      <% Policy::PERMISSIONS.each do |p| %>
+        <% key = "#{p[:resource]}.#{p[:action]}" %>
+        <tr>
+          <td class="font-medium"><%= t("permissions.#{p[:resource]}.#{p[:action]}") %></td>
+          <td class="font-mono text-xs text-slate-600"><%= key %></td>
+          <td class="space-x-1">
+            <% Array(@holders[key]).sort_by { it.role.name }.each do |grant| %>
+              <%= render BadgeComponent.new(tone: grant.scope == "all" ? :info : :neutral).with_content("#{grant.role.name} · #{t("scopes.#{grant.scope}")}") %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

@@ -1,0 +1,17 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: admin_users_path)) { t("common.back") } %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(class: "max-w-2xl") do %>
+  <ol class="mb-6 list-decimal space-y-1 pl-5 text-sm text-slate-700">
+    <li><%= t(".step_template_html", link: link_to(t(".template"), import_template_admin_users_path, class: "link", data: { turbo: false })) %></li>
+    <li><%= t(".step_fill", max: UserImport::MAX_ROWS) %></li>
+    <li><%= t(".step_upload") %></li>
+  </ol>
+  <%= form_with url: import_admin_users_path, class: "space-y-4" do |f| %>
+    <%= f.field :file, as: :file_field, label: t(".file"), accept: ".csv,text/csv", required: true %>
+    <%= f.submit t(".preview") %>
+  <% end %>
+<% end %>

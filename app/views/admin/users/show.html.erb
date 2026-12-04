@@ -1,0 +1,41 @@
+<% page_title @user.display_name %>
+<%= render PageHeaderComponent.new(title: @user.display_name, subtitle: @user.email) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: admin_users_path)) { t("common.back") } %>
+    <% if @user.deleted? %>
+      <%= button_to t(".restore"), restore_admin_user_path(@user), class: "rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700" %>
+    <% else %>
+      <% if @user.invited? %>
+        <%= button_to t(".resend_invite"), invite_admin_user_path(@user), class: "rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-50" %>
+      <% end %>
+      <%= render(ButtonComponent.new(href: edit_admin_user_path(@user), data: { turbo_frame: "modal" })) { t("common.edit") } %>
+      <% unless @user.id == Current.user_id %>
+        <%= button_to t("common.delete"), admin_user_path(@user), method: :delete, form: { data: { turbo_confirm: t(".confirm_delete") } },
+              class: "rounded-md bg-red-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-red-700" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+<div class="grid gap-6 lg:grid-cols-3">
+  <%= render CardComponent.new(title: t(".details")) do %>
+    <div class="mb-4 flex items-center gap-4">
+      <%= render AvatarComponent.new(user: @user, size: :lg) %>
+      <%= status_badge(@user.status_label, "users.status") %>
+    </div>
+    <dl class="space-y-3 text-sm">
+      <% { t("admin.users.index.role") => @user.role.name,
+           t(".email_verified") => (@user.email_verified_at ? l(@user.email_verified_at, format: :short) : t("common.no_label")),
+           t(".two_factor") => (@user.two_factor&.enabled? ? t("common.yes_label") : t("common.no_label")),
+           User.human_attribute_name(:locale) => t("locales.#{@user.locale}"),
+           t("admin.users.index.last_login") => (@user.last_login_at ? l(@user.last_login_at, format: :short) : "—"),
+           t("admin.users.index.created") => l(@user.created_at, format: :short) }.each do |label, value| %>
+        <div class="flex justify-between gap-4"><dt class="text-slate-600"><%= label %></dt><dd class="text-right font-medium text-slate-900"><%= value %></dd></div>
+      <% end %>
+    </dl>
+  <% end %>
+  <% if @activity %>
+    <%= render CardComponent.new(title: t(".activity"), class: "lg:col-span-2", padded: false) do %>
+      <%= render "admin/audit_logs/table", logs: @activity %>
+    <% end %>
+  <% end %>
+</div>

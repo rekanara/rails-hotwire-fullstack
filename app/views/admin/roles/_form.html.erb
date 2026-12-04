@@ -1,0 +1,10 @@
+<%= form_with model: [ :admin, role ], class: "space-y-4" do |f| %>
+  <%= f.error_summary %>
+  <%= f.field :name, required: true, maxlength: 50, autofocus: true, disabled: role.is_system %>
+  <%= f.field :description, as: :text_area, rows: 2, maxlength: 200 %>
+  <%= f.check :require_two_factor, hint: t("admin.roles.form.two_factor_hint") %>
+  <div class="flex justify-end gap-2 pt-2">
+    <%= render(ButtonComponent.new(data: { action: "modal#close" })) { t("common.cancel") } %>
+    <%= f.submit t("common.save") %>
+  </div>
+<% end %>

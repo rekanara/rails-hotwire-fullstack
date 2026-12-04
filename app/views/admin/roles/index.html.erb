@@ -1,0 +1,33 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: new_admin_role_path, variant: :primary, icon: "plus", data: { turbo_frame: "modal" })) { t(".new") } %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(padded: false) do %>
+  <%= form_with url: admin_roles_path, method: :get, class: "border-b border-slate-100 p-4",
+        data: { controller: "auto-submit", turbo_frame: "roles", turbo_action: "advance" } do |f| %>
+    <%= f.field :q, as: :search_field, label: t("common.search"), value: params[:q], wrapper_class: "max-w-sm", data: { action: "input->auto-submit#submit" } %>
+  <% end %>
+  <%= turbo_frame_tag "roles" do %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead><tr><th><%= Role.human_attribute_name(:name) %></th><th><%= Role.human_attribute_name(:description) %></th><th><%= t(".users") %></th><th><%= t(".two_factor") %></th><th><span class="sr-only"><%= t("common.actions") %></span></th></tr></thead>
+        <tbody class="divide-y divide-slate-100">
+          <% @roles.each do |role| %>
+            <tr id="<%= dom_id(role) %>">
+              <td>
+                <%= link_to role.name, admin_role_path(role), class: "font-medium text-slate-900 hover:underline", data: { turbo_frame: "_top" } %>
+                <% if role.is_system %><%= render BadgeComponent.new(tone: :info).with_content(t(".system")) %><% end %>
+              </td>
+              <td class="text-slate-600"><%= role.description %></td>
+              <td><%= role.user_count %></td>
+              <td><%= role.require_two_factor ? t(".required") : "—" %></td>
+              <td class="text-right"><%= link_to t("common.edit"), edit_admin_role_path(role), class: "link", data: { turbo_frame: "modal" } %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+<% end %>

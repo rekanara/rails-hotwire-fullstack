@@ -1,0 +1,87 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: import_admin_users_path, icon: "upload")) { t(".import") } %>
+    <%= render(ButtonComponent.new(href: new_admin_user_path, variant: :primary, icon: "plus", data: { turbo_frame: "modal" })) { t(".new") } %>
+  <% end %>
+<% end %>
+
+<%= render CardComponent.new(padded: false) do %>
+  <%= form_with url: admin_users_path, method: :get, class: "flex flex-wrap items-end gap-3 border-b border-slate-100 p-4",
+        data: { controller: "auto-submit", turbo_frame: "users", turbo_action: "advance" } do |f| %>
+    <%= f.field :q, as: :search_field, label: t("common.search"), value: params[:q], placeholder: t(".search_placeholder"),
+          wrapper_class: "min-w-56 flex-1", data: { action: "input->auto-submit#submit" } %>
+    <%= f.field :role_id, as: :select, label: t(".role"), choices: @roles.map { [ it.name, it.id ] }, include_blank: t("common.all"),
+          selected: params[:role_id], data: { action: "change->auto-submit#submit" } %>
+    <%= f.field :status, as: :select, label: t(".status"), choices: Admin::UsersController::STATUSES.map { [ t("users.status.#{it}"), it ] },
+          include_blank: t("common.all"), selected: params[:status], data: { action: "change->auto-submit#submit" } %>
+    <noscript><%= f.submit t("common.filter"), variant: :secondary %></noscript>
+  <% end %>
+
+  <%= turbo_frame_tag "users", data: { turbo_action: "advance" } do %>
+    <div data-controller="bulk-select">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <%= form_with url: bulk_admin_users_path, id: "bulk_form", class: "flex items-center gap-2",
+              data: { bulk_select_target: "bar", turbo_frame: "_top", turbo_confirm: t("common.are_you_sure") } do |f| %>
+          <span class="text-sm text-slate-700"><%= t(".selected_html", count: tag.span(0, data: { bulk_select_target: "count" })) %></span>
+          <%= f.label :bulk_action, t(".bulk_action"), class: "sr-only" %>
+          <%= f.select :bulk_action, Admin::UsersController::BULK_ACTIONS.map { [ t(".bulk.#{it}"), it ] }, {}, class: "input w-auto py-1.5" %>
+          <%= f.submit t(".apply"), variant: :secondary, size: :sm %>
+        <% end %>
+        <div class="ml-auto flex items-center gap-2 text-sm">
+          <span class="text-slate-600"><%= t(".export") %>:</span>
+          <%= link_to "CSV", export_admin_users_path(request.query_parameters.merge(format: :csv)), class: "link", data: { turbo: false } %>
+          <%= link_to "XLSX", export_admin_users_path(request.query_parameters.merge(format: :xlsx)), class: "link", data: { turbo: false } %>
+        </div>
+      </div>
+      <% if @users.any? %>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="w-10"><input type="checkbox" class="size-4 rounded border-slate-300" data-bulk-select-target="all"
+                       data-action="bulk-select#toggleAll" aria-label="<%= t('.select_all') %>"></th>
+                <% { "fullName" => t(".name"), "email" => User.human_attribute_name(:email) }.each do |col, label| %>
+                  <% sort = SortLinkComponent.new(column: col, label:, params: request.query_parameters) %>
+                  <th aria-sort="<%= sort.active? ? (params[:order] == 'asc' ? 'ascending' : 'descending') : 'none' %>"><%= render sort %></th>
+                <% end %>
+                <th><%= t(".role") %></th>
+                <th><%= t(".status") %></th>
+                <th><%= render SortLinkComponent.new(column: "lastLoginAt", label: t(".last_login"), params: request.query_parameters) %></th>
+                <th><%= render SortLinkComponent.new(column: "createdAt", label: t(".created"), params: request.query_parameters) %></th>
+                <th><span class="sr-only"><%= t("common.actions") %></span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <% @users.each do |user| %>
+                <tr id="<%= dom_id(user) %>">
+                  <td><input type="checkbox" name="ids[]" value="<%= user.id %>" form="bulk_form" class="size-4 rounded border-slate-300"
+                             data-bulk-select-target="item" data-action="bulk-select#update" aria-label="<%= t('.select', name: user.display_name) %>"></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <%= render AvatarComponent.new(user:) %>
+                      <%= link_to user.full_name || "—", admin_user_path(user), class: "font-medium text-slate-900 hover:underline", data: { turbo_frame: "_top" } %>
+                    </div>
+                  </td>
+                  <td class="text-slate-600"><%= user.email %></td>
+                  <td><%= user.role.name %></td>
+                  <td><%= status_badge(user.status_label, "users.status") %></td>
+                  <td><%= user.last_login_at ? time_ago(user.last_login_at) : "—" %></td>
+                  <td><%= timestamp(user.created_at, format: :date) %></td>
+                  <td class="text-right">
+                    <% unless user.deleted? %>
+                      <%= link_to t("common.edit"), edit_admin_user_path(user), class: "link", data: { turbo_frame: "modal" } %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+      <% else %>
+        <%= render EmptyStateComponent.new(title: t(".empty"), icon: "users") %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

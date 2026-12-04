@@ -1,0 +1,28 @@
+<%# Audit rows with the before/after JSON in an expandable cell. %>
+<% if logs.any? %>
+  <div class="overflow-x-auto">
+    <table class="table">
+      <thead><tr><th><%= t("admin.audit_logs.index.time") %></th><th><%= t("admin.audit_logs.index.actor") %></th><th><%= t("admin.audit_logs.index.action") %></th><th><%= t("admin.audit_logs.index.entity") %></th><th><%= t("admin.audit_logs.index.changes") %></th></tr></thead>
+      <tbody class="divide-y divide-slate-100">
+        <% logs.each do |log| %>
+          <tr id="<%= dom_id(log) %>" class="align-top">
+            <td class="whitespace-nowrap"><%= timestamp(log.created_at) %></td>
+            <td><%= log.actor&.display_name || t("audit.system") %><% if log.ip_address %><p class="text-xs text-slate-500"><%= log.ip_address %></p><% end %></td>
+            <td><code class="text-xs"><%= log.action %></code></td>
+            <td class="text-xs"><%= log.entity_type %><p class="font-mono text-slate-500"><%= log.entity_id.presence || "—" %></p></td>
+            <td>
+              <% if log.before.present? || log.after.present? %>
+                <details>
+                  <summary class="cursor-pointer text-xs link"><%= t("admin.audit_logs.index.show_changes") %></summary>
+                  <pre class="mt-2 max-w-md overflow-x-auto rounded bg-slate-50 p-2 text-xs"><%= JSON.pretty_generate({ before: log.before, after: log.after }.compact) %></pre>
+                </details>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <%= render EmptyStateComponent.new(title: t("admin.audit_logs.index.empty"), icon: "list") %>
+<% end %>

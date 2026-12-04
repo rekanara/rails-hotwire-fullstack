@@ -1,0 +1,35 @@
+<% page_title t(".title") %>
+<% valid = @rows.count(&:valid?) %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".summary", valid:, invalid: @rows.size - valid)) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: import_admin_users_path)) { t(".another") } %>
+    <%= form_with url: import_confirm_admin_users_path do |f| %>
+      <%= hidden_field_tag :csv, @csv %>
+      <%= f.submit t(".confirm", count: valid), disabled: valid.zero? %>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(padded: false) do %>
+  <div class="overflow-x-auto">
+    <table class="table">
+      <thead><tr><th><%= t(".row") %></th><th><%= User.human_attribute_name(:email) %></th><th><%= User.human_attribute_name(:full_name) %></th><th><%= t("admin.users.index.role") %></th><th><%= t(".result") %></th></tr></thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @rows.each do |row| %>
+          <tr class="<%= 'bg-red-50/50' unless row.valid? %>">
+            <td><%= row.row %></td>
+            <td><%= row.email %></td>
+            <td><%= row.full_name %></td>
+            <td><%= row.role %></td>
+            <td>
+              <% if row.valid? %>
+                <%= render BadgeComponent.new(tone: :success).with_content(t(".ok")) %>
+              <% else %>
+                <ul class="text-xs text-red-800"><% row.errors.each do |e| %><li><%= e %></li><% end %></ul>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -23,9 +23,10 @@ class ApplicationController < ActionController::Base
     Current.user_agent = request.user_agent
   end
 
-  # Pages answer with an error page; form posts go back with the message.
+  # Pages, missing records and missing permissions answer with an error
+  # page; a refused form post goes back with the message.
   def render_app_error(error)
-    if read_request? || [ 401, 403, 404 ].include?(error.status)
+    if read_request? || error.status == 404 || error.is_a?(Role::PermissionNotGranted) || error.is_a?(AppError::NotAuthenticated)
       render "errors/show", status: error.status, locals: { error: }, layout: authenticated? ? "application" : "auth"
     else
       redirect_back_or_to root_path, alert: error.translated, status: :see_other
@@ -45,6 +46,18 @@ class ApplicationController < ActionController::Base
     page = params[:page].to_i.clamp(1, 100_000)
     per = (params[:per].presence || default_per).to_i.clamp(10, 100)
     [ page, per ]
+  end
+
+  # After a successful modal form: Turbo gets a refresh stream (the page
+  # morphs, the dialog disappears, the flash shows); plain HTML a redirect.
+  def saved(location, notice)
+    respond_to do |format|
+      format.turbo_stream do
+        flash[:notice] = notice
+        render turbo_stream: turbo_stream.refresh(request_id: nil)
+      end
+      format.html { redirect_to location, notice:, status: :see_other }
+    end
   end
 
   def audit(action, entity_type, id, before: nil, after: nil) = AuditLog.record(action, entity_type, id, before:, after:)

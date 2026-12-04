@@ -1,4 +1,7 @@
 en:
+  time:
+    formats:
+      date: "%d %b %Y"
   locales:
     id: Bahasa Indonesia
     en: English
@@ -360,3 +363,157 @@ en:
       activity: Recent activity
   audit:
     system: System
+  scopes:
+    all: All records
+    self: Own records only
+    team: Team
+  permissions:
+    users:
+      manage: Manage users
+    roles:
+      manage: Manage roles
+    permissions:
+      view: View permissions
+    audit:
+      view: View the audit log
+    settings:
+      manage: Manage settings and the system
+    announcements:
+      view: Read announcements
+      manage: Manage announcements
+    webhooks:
+      manage: Manage webhooks
+    apiKeys:
+      manage: Manage API keys
+  users:
+    status:
+      active: Active
+      inactive: Inactive
+      invited: Invited
+      deleted: Deleted
+  admin:
+    users:
+      index:
+        title: Users
+        subtitle: Invite people, assign roles and control access.
+        import: Import
+        new: New user
+        search_placeholder: Name or email
+        role: Role
+        status: Status
+        selected_html: "%{count} selected"
+        bulk_action: Bulk action
+        bulk:
+          activate: Activate
+          deactivate: Deactivate
+          delete: Delete
+          restore: Restore
+        apply: Apply
+        export: Export
+        select_all: Select all users on this page
+        select: "Select %{name}"
+        name: Name
+        last_login: Last sign-in
+        created: Created
+        empty: No users match these filters.
+      form:
+        password_hint: Leave empty to email an invitation instead.
+      new:
+        title: New user
+      edit:
+        title: Edit user
+      show:
+        restore: Restore
+        resend_invite: Resend invite
+        confirm_delete: Delete this user? They are signed out and can be restored later.
+        details: Details
+        email_verified: Email verified
+        two_factor: Two-factor
+        activity: Activity
+      create:
+        invited: User created and invited by email.
+        created: User created.
+      update:
+        updated: User saved.
+      destroy:
+        deleted: User deleted. You can restore them from the Deleted filter.
+      restore:
+        restored: User restored.
+      invite:
+        sent: Invitation sent again.
+      bulk:
+        done:
+          one: 1 user updated.
+          other: "%{count} users updated."
+      new_import:
+        title: Import users
+        subtitle: Create many users from a CSV file; each one is invited by email.
+        step_template_html: "Download the %{link} (columns: email, fullName, role)."
+        template: CSV template
+        step_fill: "Fill in up to %{max} rows. The role must match an existing role name."
+        step_upload: Upload it to preview every row before anything is created.
+        file: CSV file
+        preview: Preview
+      preview_import:
+        title: Import preview
+        summary: "%{valid} ready, %{invalid} with problems."
+        another: Choose another file
+        confirm:
+          one: Import 1 user
+          other: "Import %{count} users"
+        row: Row
+        result: Result
+        ok: Ready
+      create_import:
+        row: "Row %{row}"
+        imported:
+          one: 1 user imported and invited.
+          other: "%{count} users imported and invited."
+    roles:
+      index:
+        title: Roles
+        subtitle: A role bundles permissions; every user has one.
+        new: New role
+        users: Users
+        two_factor: Two-factor
+        system: System
+        required: Required
+      form:
+        two_factor_hint: Members must set up an authenticator app at their next sign-in.
+      new:
+        title: New role
+      edit:
+        title: Edit role
+      show:
+        permissions: Permissions
+        system_locked: System roles always hold every permission.
+        scope_hint: "\"Own records only\" limits list pages (such as the audit log) to the member's own entries."
+        permission: Permission
+        access: Access
+        none: No access
+        save: Save permissions
+      create:
+        created: Role created. Now choose its permissions.
+      update:
+        updated: Role saved.
+      destroy:
+        deleted: Role deleted.
+    role_permissions:
+      update:
+        saved: Permissions saved. Members get them within a minute.
+    permissions:
+      index:
+        title: Permissions
+        subtitle: The catalog is defined in code (Policy::PERMISSIONS); roles grant it.
+        permission: Permission
+        key: Key
+        roles: Held by
+    audit_logs:
+      index:
+        time: Time
+        actor: Actor
+        action: Action
+        entity: Entity
+        changes: Changes
+        show_changes: Show changes
+        empty: No audit entries.

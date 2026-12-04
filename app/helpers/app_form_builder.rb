@@ -48,7 +48,7 @@ class AppFormBuilder < ActionView::Helpers::FormBuilder
   end
 
   def submit(value = nil, variant: :primary, **options)
-    @template.render ButtonComponent.new(variant:, type: :submit, **options) { value || submit_default_value }
+    @template.render(ButtonComponent.new(variant:, type: :submit, **options)) { value || submit_default_value }
   end
 
   private
