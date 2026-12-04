@@ -1,0 +1,20 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) %>
+<%= form_with url: announcements_path, method: :get, class: "mb-4 max-w-sm",
+      data: { controller: "auto-submit", turbo_frame: "announcements", turbo_action: "advance" } do |f| %>
+  <%= f.field :q, as: :search_field, label: t("common.search"), value: params[:q], data: { action: "input->auto-submit#submit" } %>
+<% end %>
+<%= turbo_frame_tag "announcements", target: "_top" do %>
+  <% if @announcements.any? %>
+    <div class="space-y-4">
+      <% @announcements.each do |a| %>
+        <%= render "announcement", announcement: a, full: false %>
+      <% end %>
+    </div>
+    <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+  <% else %>
+    <%= render CardComponent.new do %>
+      <%= render EmptyStateComponent.new(title: t(".empty"), icon: "megaphone") %>
+    <% end %>
+  <% end %>
+<% end %>

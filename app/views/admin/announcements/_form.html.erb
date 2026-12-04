@@ -1,0 +1,40 @@
+<%= form_with model: [ :admin, announcement ], class: "space-y-6" do |f| %>
+  <%= f.error_summary %>
+  <div class="grid gap-6 lg:grid-cols-3">
+    <%= render CardComponent.new(class: "lg:col-span-2") do %>
+      <div class="space-y-4">
+        <%= f.field :title, required: true, maxlength: 200, autofocus: true %>
+        <div>
+          <%= f.label :content, class: "label" %>
+          <%= f.rich_textarea :content, class: "trix-content input min-h-60", "aria-invalid": announcement.errors[:content].any? || nil %>
+          <% announcement.errors.full_messages_for(:content).each do |m| %><p class="field-error"><%= m %></p><% end %>
+        </div>
+      </div>
+    <% end %>
+    <%= render CardComponent.new(title: t("admin.announcements.form.publishing")) do %>
+      <div class="space-y-4">
+        <%= f.field :status, as: :select, choices: Announcement::STATUSES.map { [ t("announcements.status.#{it}"), it ] },
+              hint: (t("admin.announcements.form.notify_hint") unless announcement.notified_at) %>
+        <%= f.check :is_pinned %>
+        <div>
+          <% if announcement.image.attached? && announcement.image.blob.persisted? %>
+            <div class="mb-2 flex items-center gap-3">
+              <%= image_tag url_for(announcement.image), alt: "", class: "h-16 w-auto rounded border border-slate-200" %>
+              <label class="flex items-center gap-2 text-sm text-slate-700">
+                <%= check_box_tag "announcement[remove_image]", "1", false, class: "size-4 rounded border-slate-300" %> <%= t("admin.announcements.form.remove_image") %>
+              </label>
+            </div>
+          <% end %>
+          <%= f.label :image, class: "label" %>
+          <%= f.file_field :image, accept: ImageValidator::TYPES.join(","), class: "input" %>
+          <% announcement.errors.full_messages_for(:image).each do |m| %><p class="field-error"><%= m %></p><% end %>
+        </div>
+        <%= f.field :image_url, as: :url_field, hint: t("admin.announcements.form.image_url_hint") %>
+      </div>
+    <% end %>
+  </div>
+  <div class="flex justify-end gap-2">
+    <%= render(ButtonComponent.new(href: admin_announcements_path)) { t("common.cancel") } %>
+    <%= f.submit t("common.save") %>
+  </div>
+<% end %>

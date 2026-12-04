@@ -583,3 +583,35 @@ en:
           one: Cleanup finished, 1 record purged.
           other: Cleanup finished, %{count} records purged.
         busy: Cleanup is already running on another worker.
+    announcements:
+      index:
+        title: Manage announcements
+        subtitle: Drafts stay private; the first publish notifies everyone.
+        new: New announcement
+        author: Author
+        published_at: Published
+        empty: No announcements match.
+      new:
+        title: New announcement
+      edit:
+        title: Edit announcement
+      form:
+        publishing: Publishing
+        notify_hint: Publishing notifies every active user once.
+        remove_image: Remove image
+        image_url_hint: Or link an external image (used when no image is uploaded).
+      create:
+        created: Announcement saved.
+      update:
+        updated: Announcement updated.
+      destroy:
+        deleted: Announcement deleted.
+  announcements:
+    pinned: Pinned
+    status:
+      draft: Draft
+      published: Published
+    index:
+      title: Announcements
+      subtitle: News and notices from the team.
+      empty: No announcements yet.

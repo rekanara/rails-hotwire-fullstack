@@ -1,0 +1,44 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".title"), subtitle: t(".subtitle")) do |header| %>
+  <% header.with_actions do %>
+    <%= render(ButtonComponent.new(href: new_admin_announcement_path, variant: :primary, icon: "plus")) { t(".new") } %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(padded: false) do %>
+  <%= form_with url: admin_announcements_path, method: :get, class: "grid gap-3 border-b border-slate-100 p-4 sm:grid-cols-3",
+        data: { controller: "auto-submit", turbo_frame: "admin_announcements", turbo_action: "advance" } do |f| %>
+    <%= f.field :q, as: :search_field, label: t("common.search"), value: params[:q], data: { action: "input->auto-submit#submit" } %>
+    <%= f.field :status, as: :select, label: Announcement.human_attribute_name(:status), include_blank: t("common.all"), selected: params[:status],
+          choices: Announcement::STATUSES.map { [ t("announcements.status.#{it}"), it ] }, data: { action: "change->auto-submit#submit" } %>
+  <% end %>
+  <%= turbo_frame_tag "admin_announcements" do %>
+    <% if @announcements.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead><tr><th><%= Announcement.human_attribute_name(:title) %></th><th><%= Announcement.human_attribute_name(:status) %></th><th><%= t(".author") %></th><th><%= t(".published_at") %></th><th><span class="sr-only"><%= t("common.actions") %></span></th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @announcements.each do |a| %>
+              <tr id="<%= dom_id(a) %>">
+                <td>
+                  <span class="font-medium text-slate-900"><%= a.title %></span>
+                  <% if a.is_pinned %><%= render BadgeComponent.new(tone: :info).with_content(t("announcements.pinned")) %><% end %>
+                </td>
+                <td><%= status_badge(a.status, "announcements.status") %></td>
+                <td class="text-slate-600"><%= a.author.display_name %></td>
+                <td><%= timestamp(a.published_at) %></td>
+                <td class="whitespace-nowrap text-right">
+                  <%= link_to t("common.edit"), edit_admin_announcement_path(a), class: "link", data: { turbo_frame: "_top" } %>
+                  <%= button_to t("common.delete"), admin_announcement_path(a), method: :delete, class: "ml-3 text-sm text-red-700 hover:underline",
+                        form: { class: "inline", data: { turbo_confirm: t("common.are_you_sure"), turbo_frame: "_top" } } %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+    <% else %>
+      <%= render EmptyStateComponent.new(title: t(".empty"), icon: "megaphone") %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -583,3 +583,35 @@ id:
           one: Pembersihan selesai, 1 data dihapus.
           other: Pembersihan selesai, %{count} data dihapus.
         busy: Pembersihan sedang berjalan di worker lain.
+    announcements:
+      index:
+        title: Kelola pengumuman
+        subtitle: Draf tetap privat; penerbitan pertama memberi tahu semua pengguna.
+        new: Pengumuman baru
+        author: Penulis
+        published_at: Terbit
+        empty: Tidak ada pengumuman yang cocok.
+      new:
+        title: Pengumuman baru
+      edit:
+        title: Ubah pengumuman
+      form:
+        publishing: Penerbitan
+        notify_hint: Menerbitkan akan memberi tahu semua pengguna aktif satu kali.
+        remove_image: Hapus gambar
+        image_url_hint: Atau tautkan gambar eksternal (dipakai bila tidak ada gambar yang diunggah).
+      create:
+        created: Pengumuman disimpan.
+      update:
+        updated: Pengumuman diperbarui.
+      destroy:
+        deleted: Pengumuman dihapus.
+  announcements:
+    pinned: Disematkan
+    status:
+      draft: Draf
+      published: Terbit
+    index:
+      title: Pengumuman
+      subtitle: Berita dan pemberitahuan dari tim.
+      empty: Belum ada pengumuman.

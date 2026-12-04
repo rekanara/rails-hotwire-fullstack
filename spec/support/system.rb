@@ -1,4 +1,5 @@
 require "capybara/cuprite"
+require "action_text/system_test_helper"
 
 # System specs drive headless Chrome over CDP (Cuprite). BROWSER_PATH picks
 # the binary; locally it defaults to Chrome Dev when installed.
@@ -25,6 +26,7 @@ end
 
 RSpec.configure do |config|
   config.include SystemHelpers, type: :system
+  config.include ActionText::SystemTestHelper, type: :system
   config.before(:each, type: :system) do
     driven_by :headless_chrome
     # The browser asks for English pages.

@@ -7,7 +7,10 @@ class Announcement < ApplicationRecord
   IMAGE_MAX_BYTES = 5.megabytes
 
   belongs_to :author, class_name: "User"
-  has_rich_text :content
+  # has_rich_text copies strict_loading_by_default onto the association,
+  # which would refuse even a single record; lists preload it instead
+  # (with_rich_text_content).
+  has_rich_text :content, strict_loading: false
   has_one_attached :image
 
   normalizes :title, with: -> { it.strip }

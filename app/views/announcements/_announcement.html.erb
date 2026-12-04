@@ -1,0 +1,25 @@
+<%# A feed entry (preview) or the full announcement. %>
+<%= render CardComponent.new(id: dom_id(announcement)) do %>
+  <article class="flex flex-col gap-4 sm:flex-row">
+    <% src = announcement.image.attached? ? url_for(announcement.image) : announcement.image_url %>
+    <% if src %>
+      <%= image_tag src, alt: "", class: full ? "max-h-80 w-full rounded-md object-cover" : "h-28 w-full rounded-md object-cover sm:w-44", loading: "lazy" %>
+    <% end %>
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <% if full %>
+          <h1 class="text-xl font-semibold text-slate-900"><%= announcement.title %></h1>
+        <% else %>
+          <h2 class="text-base font-semibold"><%= link_to announcement.title, announcement_path(announcement), class: "text-slate-900 hover:underline" %></h2>
+        <% end %>
+        <% if announcement.is_pinned %><%= render BadgeComponent.new(tone: :info).with_content(t("announcements.pinned")) %><% end %>
+      </div>
+      <p class="mt-1 text-xs text-slate-500"><%= announcement.author.display_name %> · <%= timestamp(announcement.published_at) %></p>
+      <% if full %>
+        <div class="prose mt-4 max-w-none text-slate-800"><%= announcement.content %></div>
+      <% else %>
+        <p class="mt-2 text-sm text-slate-700"><%= announcement.preview %></p>
+      <% end %>
+    </div>
+  </article>
+<% end %>
