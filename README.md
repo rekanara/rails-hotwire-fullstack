@@ -11,7 +11,7 @@ it. To drop it:
 ```sh
 git rm -r app/controllers/api app/models/api spec/api config/openapi \
           config/routes/api.rb config/initializers/api.rb
-sed -i '' '/draw :api/d;/JSON API for mobile clients/d' config/routes.rb   # GNU sed: sed -i
+sed -i '' '/draw :api/d' config/routes.rb   # GNU sed: sed -i
 sed -i '' '/rack-cors/d' Gemfile && bundle install
 bin/rails db:migrate   # nothing to migrate; the refresh_tokens table may stay or be dropped
 bundle exec rspec      # the web suite passes on its own

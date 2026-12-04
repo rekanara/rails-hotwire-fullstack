@@ -69,7 +69,5 @@ Rails.application.routes.draw do
 
   # Payment provider callbacks (server to server, verified by signature).
   post "webhooks/midtrans" => "webhooks#midtrans"
-
-  # JSON API for mobile clients, isolated in config/routes/api.rb.
-  draw :api
+  draw :api # JSON API for mobile clients, isolated in config/routes/api.rb
 end
