@@ -10,7 +10,8 @@
     <li><%= t(".step_fill", max: UserImport::MAX_ROWS) %></li>
     <li><%= t(".step_upload") %></li>
   </ol>
-  <%= form_with url: import_admin_users_path, class: "space-y-4" do |f| %>
+  <%# A rendered (not redirected) preview: Turbo Drive only follows redirects. %>
+  <%= form_with url: import_admin_users_path, class: "space-y-4", data: { turbo: false } do |f| %>
     <%= f.field :file, as: :file_field, label: t(".file"), accept: ".csv,text/csv", required: true %>
     <%= f.submit t(".preview") %>
   <% end %>

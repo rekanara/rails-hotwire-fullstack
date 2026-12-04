@@ -3,7 +3,7 @@
   <head>
     <%= render "layouts/head" %>
   </head>
-  <body class="h-full" data-controller="sidebar">
+  <body class="h-full" data-controller="sidebar" data-action="keydown->sidebar#closeOnEscape">
     <a href="#main" class="skip-link"><%= t("layout.skip_to_content") %></a>
     <%= turbo_stream_from Notification.stream(current_user) %>
     <div class="flex min-h-full">

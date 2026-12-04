@@ -13,7 +13,7 @@
    ].select { can?(it[3]) } %>
 <div data-sidebar-target="backdrop" data-action="click->sidebar#close" class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" hidden></div>
 <aside id="sidebar" data-sidebar-target="panel"
-       class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0"
+       class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full max-lg:invisible flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0"
        aria-label="<%= t('layout.navigation') %>">
   <div class="flex h-16 items-center gap-2 border-b border-slate-100 px-5">
     <% if brand_record&.logo&.attached? %><%= image_tag url_for(brand_record.logo), alt: "", class: "h-8 w-auto" %><% end %>
