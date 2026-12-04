@@ -60,7 +60,7 @@ jobs:
           BROWSER_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: bundle exec rspec
       - name: Keep screenshots of failed system specs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots
