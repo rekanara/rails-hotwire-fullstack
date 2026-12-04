@@ -1,0 +1,8 @@
+<span id="notification_badge" data-count="<%= count %>">
+  <% if count.positive? %>
+    <span class="absolute -top-0.5 -right-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+      <%= count > 99 ? "99+" : count %>
+    </span>
+    <span class="sr-only"><%= t("notifications.unread_count", count:) %></span>
+  <% end %>
+</span>

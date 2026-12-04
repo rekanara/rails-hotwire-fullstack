@@ -1,0 +1,15 @@
+<% compact = local_assigns.fetch(:compact, false) %>
+<%= tag.div id: dom_id(notification), class: "flex gap-3 px-4 py-3 #{'bg-brand-50/50' unless notification.read?}" do %>
+  <span class="mt-1.5 size-2 shrink-0 rounded-full <%= notification.read? ? 'bg-transparent' : 'bg-brand-600' %>" aria-hidden="true"></span>
+  <div class="min-w-0 flex-1">
+    <p class="text-sm font-medium text-slate-900"><%= notification.title %></p>
+    <p class="<%= 'line-clamp-2' if compact %> text-sm text-slate-600"><%= notification.body %></p>
+    <p class="mt-1 text-xs text-slate-500">
+      <%= time_ago(notification.created_at) %>
+      <% unless notification.read? %><span class="sr-only"><%= t("notifications.unread") %></span><% end %>
+    </p>
+  </div>
+  <% unless notification.read? || compact %>
+    <%= button_to t("notifications.mark_read"), read_notification_path(notification), class: "self-start text-xs link" %>
+  <% end %>
+<% end %>

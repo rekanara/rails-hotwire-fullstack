@@ -1,0 +1,20 @@
+<% page_title t("notifications.title") %>
+<%= render PageHeaderComponent.new(title: t("notifications.title")) do |header| %>
+  <% header.with_actions do %>
+    <%= render ButtonComponent.new(href: notifications_path(filter: (@unread_only ? nil : "unread")), variant: :secondary) do %>
+      <%= @unread_only ? t(".show_all") : t(".show_unread") %>
+    <% end %>
+    <%= button_to t("notifications.mark_all_read"), read_all_notifications_path,
+          class: "rounded-md bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700" %>
+  <% end %>
+<% end %>
+<%= render CardComponent.new(padded: false) do %>
+  <% if @notifications.any? %>
+    <div class="divide-y divide-slate-100">
+      <%= render partial: "notifications/notification", collection: @notifications %>
+    </div>
+    <%= render PaginationComponent.new(page: @page, per: @per, total: @total, params: request.query_parameters) %>
+  <% else %>
+    <%= render EmptyStateComponent.new(title: t(".empty"), icon: "bell") %>
+  <% end %>
+<% end %>

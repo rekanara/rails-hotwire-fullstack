@@ -1,0 +1,14 @@
+<%= turbo_frame_tag "modal" do %>
+  <dialog data-controller="modal" data-action="turbo:submit-end->modal#closeOnSuccess close->modal#reset"
+          aria-labelledby="modal-title"
+          class="<%= cx('m-auto w-full rounded-lg border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-900/40', @width) %>">
+    <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+      <h2 id="modal-title" class="text-base font-semibold text-slate-900"><%= @title %></h2>
+      <button type="button" data-action="modal#close" class="rounded p-1 text-slate-500 hover:bg-slate-100" aria-label="<%= t('common.close') %>">
+        <%= render IconComponent.new("x", size: 18) %>
+      </button>
+    </header>
+    <div class="max-h-[75vh] overflow-y-auto px-5 py-4"><%= content %></div>
+    <% if footer? %><footer class="flex justify-end gap-2 border-t border-slate-100 px-5 py-3"><%= footer %></footer><% end %>
+  </dialog>
+<% end %>

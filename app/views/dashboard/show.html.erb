@@ -1,0 +1,45 @@
+<% page_title t(".title") %>
+<%= render PageHeaderComponent.new(title: t(".greeting", name: current_user.display_name), subtitle: t(".subtitle")) %>
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <% if @stats.key?(:users) %>
+    <%= render StatComponent.new(label: t(".users"), value: @stats[:users], icon: "users", href: admin_users_path) %>
+    <%= render StatComponent.new(label: t(".active_users"), value: @stats[:active_users], icon: "check", href: admin_users_path(status: "active")) %>
+  <% end %>
+  <% if @stats.key?(:roles) %>
+    <%= render StatComponent.new(label: t(".roles"), value: @stats[:roles], icon: "shield", href: admin_roles_path) %>
+  <% end %>
+  <%= render StatComponent.new(label: t(".unread"), value: @stats[:unread], icon: "bell", href: notifications_path(filter: "unread")) %>
+</div>
+<div class="mt-6 grid gap-6 lg:grid-cols-2">
+  <% if @announcements %>
+    <%= render CardComponent.new(title: t(".announcements")) do |card| %>
+      <% card.with_actions { link_to t("common.view_all"), announcements_path, class: "text-sm link" } %>
+      <% if @announcements.any? %>
+        <ul class="space-y-4">
+          <% @announcements.each do |a| %>
+            <li>
+              <%= link_to a.title, announcement_path(a), class: "font-medium text-slate-900 hover:underline" %>
+              <% if a.is_pinned %><%= render BadgeComponent.new(tone: :info).with_content(t("announcements.pinned")) %><% end %>
+              <p class="line-clamp-2 text-sm text-slate-600"><%= a.preview %></p>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <%= render EmptyStateComponent.new(title: t(".no_announcements"), icon: "megaphone") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <% if @activity %>
+    <%= render CardComponent.new(title: t(".activity")) do |card| %>
+      <% card.with_actions { link_to t("common.view_all"), admin_audit_logs_path, class: "text-sm link" } %>
+      <ul class="space-y-3 text-sm">
+        <% @activity.each do |log| %>
+          <li class="flex justify-between gap-3">
+            <span><span class="font-medium"><%= log.actor&.display_name || t("audit.system") %></span> · <code class="text-xs"><%= log.action %></code></span>
+            <span class="shrink-0 text-xs text-slate-500"><%= time_ago(log.created_at) %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+</div>

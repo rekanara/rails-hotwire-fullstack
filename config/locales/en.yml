@@ -1,0 +1,362 @@
+en:
+  locales:
+    id: Bahasa Indonesia
+    en: English
+  common:
+    save: Save
+    cancel: Cancel
+    close: Close
+    dismiss: Dismiss
+    copy: Copy
+    copied: Copied
+    edit: Edit
+    delete: Delete
+    search: Search
+    filter: Filter
+    reset: Reset
+    actions: Actions
+    view_all: View all
+    are_you_sure: Are you sure?
+    ago: "%{time} ago"
+    yes_label: "Yes"
+    no_label: "No"
+    all: All
+    none: None
+    back: Back
+  layout:
+    skip_to_content: Skip to content
+    navigation: Main navigation
+    open_menu: Open menu
+    language: Language
+    switch_language: "Switch to %{language}"
+  nav:
+    dashboard: Dashboard
+    announcements: Announcements
+    notifications: Notifications
+    profile: Profile
+    sessions: Active sessions
+    administration: Administration
+    admin:
+      users: Users
+      roles: Roles
+      permissions: Permissions
+      announcements: Manage announcements
+      audit: Audit log
+      api_keys: API keys
+      webhooks: Webhooks
+      settings: Settings
+      system: System status
+      jobs: Jobs
+  pagination:
+    label: Pagination
+    summary: "Showing %{from}–%{to} of %{total}"
+    previous: Previous
+    next: Next
+    page: "Page %{page}"
+  errors:
+    page_title: "Error %{status}"
+    back_home: Back to the dashboard
+    codes:
+      VALIDATION_ERROR: Request validation failed
+      NOT_AUTHENTICATED: Please sign in first
+      UNAUTHORIZED: Unauthorized
+      NOT_FOUND: Not found
+      CONFLICT: The data conflicts with existing records
+      REQUEST_ENTITY_TOO_LARGE: The upload is too large
+      TOO_MANY_REQUESTS: Too many attempts, try again later
+      INTERNAL_SERVER_ERROR: Something went wrong
+      NOT_READY: Service is not ready
+      INVALID_CREDENTIALS: Email or password is incorrect
+      PERMISSION_NOT_GRANTED: You don't have access to this page
+      TEAM_SCOPE_UNAVAILABLE: Team scope requires a hierarchy provider
+      ROLE_NOT_FOUND: Role not found
+      ROLE_NAME_TAKEN: Role name already exists
+      SYSTEM_ROLE_IMMUTABLE: System roles cannot be renamed, deleted or have permissions changed
+      ROLE_IN_USE: Role still has users assigned
+      LAST_PERMISSION_HOLDER: No role would be left holding that permission
+      USER_NOT_FOUND: User not found
+      EMAIL_TAKEN: Email already in use
+      CANNOT_MODIFY_SELF: You cannot change your own role, deactivate or delete yourself
+      INVALID_ROLE: Role does not exist
+      USER_ALREADY_ACTIVE: User has already accepted the invite
+      USER_DELETED: User is deleted; restore it first
+      USER_NOT_DELETED: User is not deleted
+      INVALID_TOKEN: The link is invalid or has expired
+      INVALID_TWO_FACTOR_CODE: Invalid two-factor code
+      TWO_FACTOR_ALREADY_ENABLED: Two-factor authentication is already enabled
+      TWO_FACTOR_NOT_ENABLED: Two-factor authentication is not enabled
+      TWO_FACTOR_REQUIRED: Your role requires two-factor authentication
+      SESSION_NOT_FOUND: Session not found
+      ANNOUNCEMENT_NOT_FOUND: Announcement not found
+      NOTIFICATION_NOT_FOUND: Notification not found
+      API_KEY_NOT_FOUND: API key not found
+      INVALID_IMPORT_FILE: Import file is invalid
+      WEBHOOK_PROVIDER_DISABLED: Midtrans is not configured
+      INVALID_WEBHOOK_SIGNATURE: Invalid webhook signature
+      WEBHOOK_EVENT_NOT_FOUND: Webhook event not found
+      WEBHOOK_PROVIDER_UNSUPPORTED: Webhook provider is not supported
+      WEBHOOK_REPLAY_NOT_FAILED: Only failed webhook events can be replayed
+  activerecord:
+    models:
+      user: User
+      role: Role
+      announcement: Announcement
+      api_key: API key
+    attributes:
+      user:
+        email: Email
+        full_name: Full name
+        password: Password
+        password_confirmation: Password confirmation
+        locale: Language
+        avatar: Profile picture
+        role: Role
+        role_id: Role
+        is_active: Active
+        notification_push_enabled: Push notifications on my devices
+      role:
+        name: Name
+        description: Description
+        require_two_factor: Require two-factor authentication
+      announcement:
+        title: Title
+        content: Content
+        image: Image
+        image_url: Image URL
+        is_pinned: Pin to the top
+        status: Status
+      api_key:
+        name: Name
+        is_active: Active
+    errors:
+      messages:
+        image_type: must be a JPEG, PNG or WebP image
+        image_size: "must be %{max} MB or smaller"
+        system_immutable: cannot be changed on a system role
+        unknown_permission: Unknown permission
+        length_range: "must be %{min}–%{max} characters"
+  activemodel:
+    attributes:
+      settings:
+        app_name: App name
+        tagline: Tagline
+        description: Description
+        support_email: Support email
+        support_phone: Support phone
+        login_notice: Sign-in notice
+        email_footer: Email footer
+        address: Address
+        district: District
+        city: City
+        province: Province
+        country: Country
+        postal_code: Postal code
+        timezone: Time zone
+        currency: Currency
+        latitude: Latitude
+        longitude: Longitude
+        maintenance_retention_days: Keep spent data for (days)
+        push_notifications_enabled: Push notifications to mobile devices
+  user_import:
+    errors:
+      email: "email: invalid email"
+      full_name: "fullName: must be 1-100 characters"
+      role: "unknown role %{role}"
+      taken: email already exists
+  mailer:
+    button_fallback: "Button not working? Copy this link into your browser:"
+    contact: "Need help? Contact %{email}."
+  auth_mailer:
+    password_reset_code:
+      subject: Your password reset code
+      heading: Your password reset code
+      paragraph: Enter this code in the app to reset your password.
+      note: "This code expires in %{expires}. If you didn't request it, ignore this email; your password stays the same."
+    password_reset_link:
+      subject: Reset your password
+      heading: Reset your password
+      paragraph: We received a request to reset your password. Use the button below to choose a new one.
+      button: Reset password
+      note: "This link expires in %{expires}. If you didn't request it, ignore this email; your password stays the same."
+    invite:
+      subject: "You have been invited to %{app_name}"
+      heading: You have been invited
+      paragraph: An account has been created for you. Set your password to activate it and sign in.
+      button: Set your password
+      note: "This link expires in %{expires}. If you weren't expecting this invite, ignore this email."
+    verify_email:
+      subject: Verify your email
+      heading: Verify your email
+      paragraph: Confirm that this is your email address to finish securing your account.
+      button: Verify email
+      note: "This link expires in %{expires}. If you didn't request this, ignore this email."
+  auth:
+    sign_out: Sign out
+    sign_in_required: Please sign in to continue.
+  sessions:
+    new:
+      title: Sign in
+      subtitle: Welcome back. Sign in with your email and password.
+      email: Email
+      password: Password
+      forgot: Forgot password?
+      submit: Sign in
+    create:
+      signed_in: Signed in.
+    destroy:
+      signed_out: You have been signed out.
+  two_factor:
+    qr_label: QR code for your authenticator app
+    manual_key: Can't scan? Enter this key manually
+  two_factor_challenges:
+    expired: Your sign-in attempt expired. Please sign in again.
+    show:
+      title: Two-factor authentication
+      intro: Enter the 6-digit code from your authenticator app.
+      setup_intro: Your role requires two-factor authentication. Scan the QR code with an authenticator app, then enter the code it shows.
+      code: Authentication code
+      submit: Verify
+      use_backup: Use a backup code instead
+      backup_code: Backup code
+      submit_backup: Verify backup code
+      back: Back to sign in
+    create:
+      enabled: Two-factor authentication is on. Save your backup codes now.
+  passwords:
+    fields:
+      new_password: New password
+      confirmation: Confirm new password
+      hint: "At least %{min} characters."
+    new:
+      title: Forgot your password?
+      intro: Enter your email and we'll send you a link to choose a new password.
+      submit: Send reset link
+    create:
+      sent: If that email belongs to an account, a reset link is on its way.
+    edit:
+      title: Choose a new password
+      submit: Save password
+    update:
+      updated: Password changed. Sign in with your new password.
+  invitations:
+    show:
+      title: Accept your invitation
+      intro: "Set up the account for %{email}."
+      submit: Activate account
+    update:
+      accepted: Your account is active. You can sign in now.
+  email_verifications:
+    show:
+      title: Verify your email
+      intro: Confirm that this email address belongs to you.
+      submit: Verify email
+    update:
+      verified: Your email is verified.
+    create:
+      sent: We sent a verification link to your email.
+  account:
+    tabs:
+      label: Account sections
+      profile: Profile
+      two_factor: Two-factor authentication
+      sessions: Sessions & devices
+    profiles:
+      show:
+        title: My account
+        profile: Profile
+        avatar_hint: JPEG, PNG or WebP, up to 2 MB.
+        push_hint: Applies to the mobile app.
+        remove_avatar: Remove picture
+        email: Email address
+        verified: Verified
+        unverified: Not verified
+        send_verification: Send verification link
+        change_password: Change password
+        change_password_hint: Other sessions are signed out.
+        current_password: Current password
+        update_password: Change password
+      update:
+        updated: Profile saved.
+      destroy_avatar:
+        removed: Picture removed.
+    passwords:
+      update:
+        updated: Password changed. Your other sessions were signed out.
+    two_factors:
+      show:
+        title: Two-factor authentication
+        description: A code from an authenticator app is needed at every sign-in.
+        enabled: "On"
+        since: "since %{date}"
+        remaining:
+          one: 1 unused backup code left.
+          other: "%{count} unused backup codes left."
+        scan: Scan the QR code with an authenticator app (Google Authenticator, 1Password, Authy…), then enter the code it shows.
+        confirm: Turn on
+        required: Your role requires two-factor authentication. Set it up now.
+        "off": Two-factor authentication is off.
+        start: Set up two-factor authentication
+        backup_codes: Your backup codes
+        backup_codes_once: Each code works once. Store them somewhere safe; they are shown only now.
+        manage: Manage
+        regenerate: New backup codes
+        reset: Reset (set up again)
+        disable: Turn off
+      update:
+        enabled: Two-factor authentication is on. Save your backup codes now.
+      backup_codes:
+        regenerated: New backup codes created; the old ones no longer work.
+      destroy:
+        disabled: Two-factor authentication is off.
+        reset: Two-factor authentication was reset. You will set it up again at your next sign-in.
+    sessions:
+      index:
+        title: Active sessions
+        description: Browsers and apps signed in to your account.
+        revoke_others: Sign out all other sessions
+        unknown_device: Unknown device
+        current: This browser
+        last_active: Last active
+        signed_in: signed in
+        revoke: Sign out
+        devices: Push devices
+        devices_hint: Phones that receive push notifications from the mobile app.
+        registered: Registered
+        remove: Remove
+        no_devices: No devices registered.
+      destroy:
+        revoked: Session signed out.
+      destroy_others:
+        revoked_others: All other sessions were signed out.
+    devices:
+      destroy:
+        removed: Device removed.
+  notifications:
+    title: Notifications
+    mark_all_read: Mark all as read
+    mark_read: Mark read
+    view_all: View all notifications
+    unread: Unread
+    unread_count:
+      one: 1 unread notification
+      other: "%{count} unread notifications"
+    index:
+      show_all: Show all
+      show_unread: Show unread only
+      empty: You're all caught up.
+    read_all:
+      done: All notifications marked as read.
+  dashboard:
+    show:
+      title: Dashboard
+      greeting: "Hello, %{name}"
+      subtitle: Here's what's happening.
+      users: Users
+      active_users: Active users
+      roles: Roles
+      unread: Unread notifications
+      announcements: Latest announcements
+      no_announcements: No announcements yet.
+      activity: Recent activity
+  audit:
+    system: System

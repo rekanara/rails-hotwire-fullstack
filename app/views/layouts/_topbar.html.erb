@@ -1,0 +1,31 @@
+<header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
+  <button type="button" class="rounded-md p-2 text-slate-600 hover:bg-slate-100 lg:hidden" data-action="sidebar#open"
+          aria-controls="sidebar" aria-label="<%= t('layout.open_menu') %>">
+    <%= render IconComponent.new("menu") %>
+  </button>
+  <div class="flex-1"></div>
+  <%= render "layouts/notification_bell" %>
+  <div class="relative" data-controller="dropdown">
+    <button type="button" class="flex items-center gap-2 rounded-md p-1 hover:bg-slate-100" data-action="dropdown#toggle"
+            data-dropdown-target="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+      <%= render AvatarComponent.new(user: current_user) %>
+      <span class="hidden text-sm font-medium text-slate-800 sm:block"><%= current_user.display_name %></span>
+      <%= render IconComponent.new("chevron-down", size: 16, class: "text-slate-500") %>
+    </button>
+    <div id="user-menu" data-dropdown-target="menu" hidden role="menu"
+         class="absolute right-0 mt-2 w-56 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+      <div class="border-b border-slate-100 px-4 py-2">
+        <p class="truncate text-sm font-medium text-slate-900"><%= current_user.display_name %></p>
+        <p class="truncate text-xs text-slate-500"><%= current_user.email %></p>
+      </div>
+      <%= link_to t("nav.profile"), account_profile_path, class: "block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50", role: "menuitem" %>
+      <%= link_to t("nav.sessions"), account_sessions_path, class: "block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50", role: "menuitem" %>
+      <% I18n.available_locales.reject { it == I18n.locale }.each do |locale| %>
+        <%= button_to t("layout.switch_language", language: t("locales.#{locale}")), locale_path, method: :patch, params: { locale: },
+              class: "block w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50", role: "menuitem" %>
+      <% end %>
+      <%= button_to t("auth.sign_out"), session_path, method: :delete,
+            class: "block w-full border-t border-slate-100 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50", role: "menuitem" %>
+    </div>
+  </div>
+</header>

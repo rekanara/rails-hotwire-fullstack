@@ -1,0 +1,20 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# MinIO locally (docker-compose), any S3-compatible store in production.
+<% app = Rails.configuration.app %>
+s3:
+  service: S3
+  access_key_id: <%= app.s3_access_key %>
+  secret_access_key: <%= app.s3_secret_key %>
+  region: <%= app.s3_region %>
+  bucket: <%= app.s3_bucket %>
+<% if app.s3_endpoint %>
+  endpoint: <%= app.s3_endpoint %>
+  force_path_style: true
+<% end %>

@@ -1,0 +1,22 @@
+<%# Live: Notification#broadcast_created prepends to #notification_items and
+    replaces #notification_badge over the stream subscribed in the layout. %>
+<div class="relative" data-controller="dropdown">
+  <button type="button" class="relative rounded-md p-2 text-slate-600 hover:bg-slate-100" data-action="dropdown#toggle"
+          data-dropdown-target="button" aria-haspopup="true" aria-expanded="false" aria-controls="notification-menu"
+          aria-label="<%= t('notifications.title') %>">
+    <%= render IconComponent.new("bell") %>
+    <%= render "notifications/badge", count: current_user.notifications.unread.count %>
+  </button>
+  <div id="notification-menu" data-dropdown-target="menu" hidden
+       class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-md border border-slate-200 bg-white shadow-lg">
+    <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
+      <p class="text-sm font-semibold text-slate-900"><%= t("notifications.title") %></p>
+      <%= button_to t("notifications.mark_all_read"), read_all_notifications_path, class: "text-xs link" %>
+    </div>
+    <div id="notification_items" class="max-h-96 divide-y divide-slate-100 overflow-y-auto">
+      <%= render partial: "notifications/notification",
+                 collection: current_user.notifications.newest_first.limit(Notification::BELL_SIZE), locals: { compact: true } %>
+    </div>
+    <%= link_to t("notifications.view_all"), notifications_path, class: "block border-t border-slate-100 px-4 py-2.5 text-center text-sm link" %>
+  </div>
+</div>

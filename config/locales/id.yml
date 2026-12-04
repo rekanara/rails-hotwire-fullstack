@@ -1,0 +1,362 @@
+id:
+  locales:
+    id: Bahasa Indonesia
+    en: English
+  common:
+    save: Simpan
+    cancel: Batal
+    close: Tutup
+    dismiss: Tutup
+    copy: Salin
+    copied: Tersalin
+    edit: Ubah
+    delete: Hapus
+    search: Cari
+    filter: Saring
+    reset: Atur ulang
+    actions: Aksi
+    view_all: Lihat semua
+    are_you_sure: Anda yakin?
+    ago: "%{time} yang lalu"
+    yes_label: "Ya"
+    no_label: "Tidak"
+    all: Semua
+    none: Tidak ada
+    back: Kembali
+  layout:
+    skip_to_content: Langsung ke konten
+    navigation: Navigasi utama
+    open_menu: Buka menu
+    language: Bahasa
+    switch_language: "Ganti ke %{language}"
+  nav:
+    dashboard: Dasbor
+    announcements: Pengumuman
+    notifications: Notifikasi
+    profile: Profil
+    sessions: Sesi aktif
+    administration: Administrasi
+    admin:
+      users: Pengguna
+      roles: Role
+      permissions: Permission
+      announcements: Kelola pengumuman
+      audit: Log audit
+      api_keys: API key
+      webhooks: Webhook
+      settings: Pengaturan
+      system: Status sistem
+      jobs: Job
+  pagination:
+    label: Paginasi
+    summary: "Menampilkan %{from}–%{to} dari %{total}"
+    previous: Sebelumnya
+    next: Berikutnya
+    page: "Halaman %{page}"
+  errors:
+    page_title: "Galat %{status}"
+    back_home: Kembali ke dasbor
+    codes:
+      VALIDATION_ERROR: Validasi gagal
+      NOT_AUTHENTICATED: Silakan masuk terlebih dahulu
+      UNAUTHORIZED: Belum terautentikasi
+      NOT_FOUND: Data tidak ditemukan
+      CONFLICT: Terjadi konflik data
+      REQUEST_ENTITY_TOO_LARGE: Ukuran unggahan terlalu besar
+      TOO_MANY_REQUESTS: Terlalu banyak percobaan, coba lagi nanti
+      INTERNAL_SERVER_ERROR: Terjadi kesalahan server
+      NOT_READY: Layanan belum siap
+      INVALID_CREDENTIALS: Email atau password salah
+      PERMISSION_NOT_GRANTED: Anda tidak memiliki akses ke halaman ini
+      TEAM_SCOPE_UNAVAILABLE: Scope team membutuhkan provider hierarki
+      ROLE_NOT_FOUND: Role tidak ditemukan
+      ROLE_NAME_TAKEN: Nama role sudah dipakai
+      SYSTEM_ROLE_IMMUTABLE: System role tidak dapat diubah
+      ROLE_IN_USE: Role masih dipakai pengguna
+      LAST_PERMISSION_HOLDER: Permission harus punya minimal satu pemegang
+      USER_NOT_FOUND: Pengguna tidak ditemukan
+      EMAIL_TAKEN: Email sudah digunakan
+      CANNOT_MODIFY_SELF: Tidak dapat mengubah role, menonaktifkan, atau menghapus diri sendiri
+      INVALID_ROLE: Role tidak valid
+      USER_ALREADY_ACTIVE: Pengguna sudah menerima undangan
+      USER_DELETED: Pengguna sudah dihapus; pulihkan dulu
+      USER_NOT_DELETED: Pengguna tidak dalam keadaan terhapus
+      INVALID_TOKEN: Tautan tidak valid atau sudah kedaluwarsa
+      INVALID_TWO_FACTOR_CODE: Kode verifikasi dua langkah salah
+      TWO_FACTOR_ALREADY_ENABLED: Verifikasi dua langkah sudah aktif
+      TWO_FACTOR_NOT_ENABLED: Verifikasi dua langkah belum aktif
+      TWO_FACTOR_REQUIRED: Role Anda mewajibkan verifikasi dua langkah
+      SESSION_NOT_FOUND: Sesi tidak ditemukan
+      ANNOUNCEMENT_NOT_FOUND: Pengumuman tidak ditemukan
+      NOTIFICATION_NOT_FOUND: Notifikasi tidak ditemukan
+      API_KEY_NOT_FOUND: API key tidak ditemukan
+      INVALID_IMPORT_FILE: Berkas impor tidak valid
+      WEBHOOK_PROVIDER_DISABLED: Midtrans belum dikonfigurasi
+      INVALID_WEBHOOK_SIGNATURE: Signature webhook tidak valid
+      WEBHOOK_EVENT_NOT_FOUND: Event webhook tidak ditemukan
+      WEBHOOK_PROVIDER_UNSUPPORTED: Provider webhook tidak didukung
+      WEBHOOK_REPLAY_NOT_FAILED: Hanya event webhook yang gagal yang bisa diulang
+  activerecord:
+    models:
+      user: Pengguna
+      role: Role
+      announcement: Pengumuman
+      api_key: API key
+    attributes:
+      user:
+        email: Email
+        full_name: Nama lengkap
+        password: Password
+        password_confirmation: Konfirmasi password
+        locale: Bahasa
+        avatar: Foto profil
+        role: Role
+        role_id: Role
+        is_active: Aktif
+        notification_push_enabled: Notifikasi push di perangkat saya
+      role:
+        name: Nama
+        description: Deskripsi
+        require_two_factor: Wajib verifikasi dua langkah
+      announcement:
+        title: Judul
+        content: Isi
+        image: Gambar
+        image_url: URL gambar
+        is_pinned: Sematkan di atas
+        status: Status
+      api_key:
+        name: Nama
+        is_active: Aktif
+    errors:
+      messages:
+        image_type: harus berupa gambar JPEG, PNG, atau WebP
+        image_size: "maksimal %{max} MB"
+        system_immutable: tidak dapat diubah pada system role
+        unknown_permission: Permission tidak dikenal
+        length_range: "harus %{min}–%{max} karakter"
+  activemodel:
+    attributes:
+      settings:
+        app_name: Nama aplikasi
+        tagline: Tagline
+        description: Deskripsi
+        support_email: Email dukungan
+        support_phone: Telepon dukungan
+        login_notice: Pemberitahuan halaman masuk
+        email_footer: Footer email
+        address: Alamat
+        district: Kecamatan
+        city: Kota
+        province: Provinsi
+        country: Negara
+        postal_code: Kode pos
+        timezone: Zona waktu
+        currency: Mata uang
+        latitude: Lintang
+        longitude: Bujur
+        maintenance_retention_days: Simpan data usang selama (hari)
+        push_notifications_enabled: Notifikasi push ke perangkat seluler
+  user_import:
+    errors:
+      email: "email: email tidak valid"
+      full_name: "fullName: harus 1-100 karakter"
+      role: "role %{role} tidak dikenal"
+      taken: email sudah terdaftar
+  mailer:
+    button_fallback: "Tombol tidak berfungsi? Salin tautan ini ke browser Anda:"
+    contact: "Butuh bantuan? Hubungi %{email}."
+  auth_mailer:
+    password_reset_code:
+      subject: Kode reset password Anda
+      heading: Kode reset password Anda
+      paragraph: Masukkan kode ini di aplikasi untuk mengatur ulang password Anda.
+      note: "Kode ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah."
+    password_reset_link:
+      subject: Atur ulang password Anda
+      heading: Atur ulang password Anda
+      paragraph: Kami menerima permintaan untuk mengatur ulang password Anda. Gunakan tombol di bawah untuk memilih password baru.
+      button: Atur ulang password
+      note: "Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini; password Anda tidak berubah."
+    invite:
+      subject: "Anda diundang ke %{app_name}"
+      heading: Anda diundang
+      paragraph: Akun telah dibuat untuk Anda. Atur password untuk mengaktifkannya lalu masuk.
+      button: Atur password Anda
+      note: "Tautan ini berlaku %{expires}. Jika Anda tidak menunggu undangan ini, abaikan email ini."
+    verify_email:
+      subject: Verifikasi email Anda
+      heading: Verifikasi email Anda
+      paragraph: Konfirmasi bahwa ini alamat email Anda untuk mengamankan akun Anda.
+      button: Verifikasi email
+      note: "Tautan ini berlaku %{expires}. Jika Anda tidak memintanya, abaikan email ini."
+  auth:
+    sign_out: Keluar
+    sign_in_required: Silakan masuk untuk melanjutkan.
+  sessions:
+    new:
+      title: Masuk
+      subtitle: Selamat datang kembali. Masuk dengan email dan password Anda.
+      email: Email
+      password: Password
+      forgot: Lupa password?
+      submit: Masuk
+    create:
+      signed_in: Berhasil masuk.
+    destroy:
+      signed_out: Anda telah keluar.
+  two_factor:
+    qr_label: Kode QR untuk aplikasi autentikator Anda
+    manual_key: Tidak bisa memindai? Masukkan kunci ini secara manual
+  two_factor_challenges:
+    expired: Percobaan masuk Anda kedaluwarsa. Silakan masuk lagi.
+    show:
+      title: Verifikasi dua langkah
+      intro: Masukkan 6 digit kode dari aplikasi autentikator Anda.
+      setup_intro: Role Anda mewajibkan verifikasi dua langkah. Pindai kode QR dengan aplikasi autentikator, lalu masukkan kode yang muncul.
+      code: Kode autentikasi
+      submit: Verifikasi
+      use_backup: Gunakan kode cadangan
+      backup_code: Kode cadangan
+      submit_backup: Verifikasi kode cadangan
+      back: Kembali ke halaman masuk
+    create:
+      enabled: Verifikasi dua langkah aktif. Simpan kode cadangan Anda sekarang.
+  passwords:
+    fields:
+      new_password: Password baru
+      confirmation: Konfirmasi password baru
+      hint: "Minimal %{min} karakter."
+    new:
+      title: Lupa password?
+      intro: Masukkan email Anda dan kami akan mengirim tautan untuk memilih password baru.
+      submit: Kirim tautan reset
+    create:
+      sent: Jika email tersebut terdaftar, tautan reset sedang dikirim.
+    edit:
+      title: Pilih password baru
+      submit: Simpan password
+    update:
+      updated: Password diubah. Masuk dengan password baru Anda.
+  invitations:
+    show:
+      title: Terima undangan Anda
+      intro: "Siapkan akun untuk %{email}."
+      submit: Aktifkan akun
+    update:
+      accepted: Akun Anda aktif. Silakan masuk.
+  email_verifications:
+    show:
+      title: Verifikasi email Anda
+      intro: Konfirmasi bahwa alamat email ini milik Anda.
+      submit: Verifikasi email
+    update:
+      verified: Email Anda terverifikasi.
+    create:
+      sent: Kami mengirim tautan verifikasi ke email Anda.
+  account:
+    tabs:
+      label: Bagian akun
+      profile: Profil
+      two_factor: Verifikasi dua langkah
+      sessions: Sesi & perangkat
+    profiles:
+      show:
+        title: Akun saya
+        profile: Profil
+        avatar_hint: JPEG, PNG, atau WebP, maksimal 2 MB.
+        push_hint: Berlaku untuk aplikasi seluler.
+        remove_avatar: Hapus foto
+        email: Alamat email
+        verified: Terverifikasi
+        unverified: Belum terverifikasi
+        send_verification: Kirim tautan verifikasi
+        change_password: Ubah password
+        change_password_hint: Sesi lain akan dikeluarkan.
+        current_password: Password saat ini
+        update_password: Ubah password
+      update:
+        updated: Profil disimpan.
+      destroy_avatar:
+        removed: Foto dihapus.
+    passwords:
+      update:
+        updated: Password diubah. Sesi Anda yang lain telah dikeluarkan.
+    two_factors:
+      show:
+        title: Verifikasi dua langkah
+        description: Kode dari aplikasi autentikator diperlukan setiap kali masuk.
+        enabled: Aktif
+        since: "sejak %{date}"
+        remaining:
+          one: Tersisa 1 kode cadangan.
+          other: "Tersisa %{count} kode cadangan."
+        scan: Pindai kode QR dengan aplikasi autentikator (Google Authenticator, 1Password, Authy…), lalu masukkan kode yang muncul.
+        confirm: Aktifkan
+        required: Role Anda mewajibkan verifikasi dua langkah. Siapkan sekarang.
+        "off": Verifikasi dua langkah tidak aktif.
+        start: Siapkan verifikasi dua langkah
+        backup_codes: Kode cadangan Anda
+        backup_codes_once: Setiap kode hanya berlaku sekali. Simpan di tempat aman; kode hanya ditampilkan sekarang.
+        manage: Kelola
+        regenerate: Buat kode cadangan baru
+        reset: Atur ulang (siapkan lagi)
+        disable: Nonaktifkan
+      update:
+        enabled: Verifikasi dua langkah aktif. Simpan kode cadangan Anda sekarang.
+      backup_codes:
+        regenerated: Kode cadangan baru dibuat; kode lama tidak berlaku lagi.
+      destroy:
+        disabled: Verifikasi dua langkah dinonaktifkan.
+        reset: Verifikasi dua langkah diatur ulang. Anda akan menyiapkannya lagi saat masuk berikutnya.
+    sessions:
+      index:
+        title: Sesi aktif
+        description: Browser dan aplikasi yang masuk ke akun Anda.
+        revoke_others: Keluarkan semua sesi lain
+        unknown_device: Perangkat tidak dikenal
+        current: Browser ini
+        last_active: Terakhir aktif
+        signed_in: masuk
+        revoke: Keluarkan
+        devices: Perangkat push
+        devices_hint: Ponsel yang menerima notifikasi push dari aplikasi seluler.
+        registered: Terdaftar
+        remove: Hapus
+        no_devices: Belum ada perangkat terdaftar.
+      destroy:
+        revoked: Sesi dikeluarkan.
+      destroy_others:
+        revoked_others: Semua sesi lain telah dikeluarkan.
+    devices:
+      destroy:
+        removed: Perangkat dihapus.
+  notifications:
+    title: Notifikasi
+    mark_all_read: Tandai semua dibaca
+    mark_read: Tandai dibaca
+    view_all: Lihat semua notifikasi
+    unread: Belum dibaca
+    unread_count:
+      one: 1 notifikasi belum dibaca
+      other: "%{count} notifikasi belum dibaca"
+    index:
+      show_all: Tampilkan semua
+      show_unread: Hanya yang belum dibaca
+      empty: Tidak ada notifikasi baru.
+    read_all:
+      done: Semua notifikasi ditandai dibaca.
+  dashboard:
+    show:
+      title: Dasbor
+      greeting: "Halo, %{name}"
+      subtitle: Ringkasan aktivitas terkini.
+      users: Pengguna
+      active_users: Pengguna aktif
+      roles: Role
+      unread: Notifikasi belum dibaca
+      announcements: Pengumuman terbaru
+      no_announcements: Belum ada pengumuman.
+      activity: Aktivitas terbaru
+  audit:
+    system: Sistem

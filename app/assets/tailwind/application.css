@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@source "../../components";
+
+/* Design tokens: one brand colour (teal, as in the emails), neutral greys,
+   semantic tones. Contrast of text on surfaces meets WCAG AA. */
+@theme {
+  --color-brand-50: #eaf5f7;
+  --color-brand-100: #cfe9ee;
+  --color-brand-500: #0e8fa3;
+  --color-brand-600: #0b7a8c;
+  --color-brand-700: #095f6d;
+  --color-brand-800: #074c57;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html { @apply bg-slate-50 text-slate-900 antialiased; }
+  /* Visible keyboard focus everywhere; mouse clicks don't show it. */
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .input {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs
+      placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none
+      disabled:bg-slate-100 aria-invalid:border-red-500;
+  }
+  .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+  .hint { @apply mt-1 text-xs text-slate-500; }
+  .field-error { @apply mt-1 text-xs font-medium text-red-700; }
+  .table { @apply min-w-full divide-y divide-slate-200 text-sm; }
+  .table th { @apply bg-slate-50 px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-600 uppercase; }
+  .table td { @apply px-4 py-3 align-middle; }
+  .table tbody tr { @apply hover:bg-slate-50; }
+  .link { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow; }
+}
+
+/* Turbo: dim a frame while it loads. */
+turbo-frame[busy] { @apply opacity-60 transition-opacity; }
+.turbo-progress-bar { background-color: var(--color-brand-600); }

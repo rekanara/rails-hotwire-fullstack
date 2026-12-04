@@ -1,0 +1,6 @@
+<% page_title t("errors.page_title", status: error.status) %>
+<div class="mx-auto max-w-md py-16 text-center">
+  <p class="text-sm font-semibold text-brand-700"><%= error.status %></p>
+  <h1 class="mt-2 text-2xl font-semibold text-slate-900"><%= error.translated %></h1>
+  <p class="mt-6"><%= link_to t("errors.back_home"), root_path, class: "link" %></p>
+</div>

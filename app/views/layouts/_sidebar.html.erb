@@ -1,0 +1,36 @@
+<%# Navigation shows only what the role may open. %>
+<% admin = [
+     [ "admin.users", admin_users_path, "users", "users.manage" ],
+     [ "admin.roles", admin_roles_path, "shield", "roles.manage" ],
+     [ "admin.permissions", admin_permissions_path, "key", "permissions.view" ],
+     [ "admin.announcements", admin_announcements_path, "megaphone", "announcements.manage" ],
+     [ "admin.audit", admin_audit_logs_path, "list", "audit.view" ],
+     [ "admin.api_keys", admin_api_keys_path, "key", "apiKeys.manage" ],
+     [ "admin.webhooks", admin_webhook_events_path, "webhook", "webhooks.manage" ],
+     [ "admin.settings", admin_settings_path, "settings", "settings.manage" ],
+     [ "admin.system", admin_system_path, "server", "settings.manage" ],
+     [ "admin.jobs", admin_mission_control_jobs_path, "briefcase", "settings.manage" ]
+   ].select { can?(it[3]) } %>
+<div data-sidebar-target="backdrop" data-action="click->sidebar#close" class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" hidden></div>
+<aside id="sidebar" data-sidebar-target="panel"
+       class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0"
+       aria-label="<%= t('layout.navigation') %>">
+  <div class="flex h-16 items-center gap-2 border-b border-slate-100 px-5">
+    <% if brand_record&.logo&.attached? %><%= image_tag url_for(brand_record.logo), alt: "", class: "h-8 w-auto" %><% end %>
+    <%= link_to brand.app_name, root_path, class: "truncate text-base font-semibold text-slate-900" %>
+  </div>
+  <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+    <%= render NavItemComponent.new(label: t("nav.dashboard"), href: root_path, icon: "home", active: request.path == root_path) %>
+    <% if can?("announcements.view") %>
+      <%= render NavItemComponent.new(label: t("nav.announcements"), href: announcements_path, icon: "megaphone", active: nav_active?(announcements_path)) %>
+    <% end %>
+    <%= render NavItemComponent.new(label: t("nav.notifications"), href: notifications_path, icon: "bell", active: nav_active?(notifications_path)) %>
+    <%= render NavItemComponent.new(label: t("nav.profile"), href: account_profile_path, icon: "user", active: nav_active?("/account")) %>
+    <% if admin.any? %>
+      <p class="px-3 pt-5 pb-1 text-xs font-semibold tracking-wide text-slate-500 uppercase"><%= t("nav.administration") %></p>
+      <% admin.each do |key, path, icon, _| %>
+        <%= render NavItemComponent.new(label: t("nav.#{key}"), href: path, icon:, active: nav_active?(path)) %>
+      <% end %>
+    <% end %>
+  </nav>
+</aside>
