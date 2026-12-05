@@ -46,7 +46,7 @@ env:
     RAILS_LOG_LEVEL: info
     WEB_CONCURRENCY: "2"
   secret:
-    - RAILS_MASTER_KEY
+    - SECRET_KEY_BASE
     - DATABASE_URL
     - S3_ACCESS_KEY
     - S3_SECRET_KEY

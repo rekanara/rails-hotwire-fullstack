@@ -35,6 +35,24 @@ bin/setup                     # gems, .env, database + seeds, MinIO bucket, star
 Then open http://localhost:3020 and sign in as `admin@example.com` /
 `ChangeMe123!` (from `.env`; change them before any real use).
 
+### Using this as a template
+
+A fresh clone needs no `config/master.key` and no `.env`: the repo commits
+no encrypted credentials. In development and test Rails generates its own
+`secret_key_base` into `tmp/local_secret.txt`; `bin/setup` copies
+`.env.example` to `.env`. So the first run is just:
+
+```sh
+git clone <your-new-repo> my-app && cd my-app
+docker compose up -d
+bin/setup
+```
+
+Then make it yours: rename the compose project / database names if you like,
+fill in `config/deploy.yml`, and pick where production secrets live (next
+section). Production only needs `SECRET_KEY_BASE` (`bin/rails secret`) and
+`DATABASE_URL` to boot.
+
 ### Ports
 
 Host ports are offset so this stack runs next to the other Rekanara
@@ -59,10 +77,21 @@ containers; the compose project is named `rails-hotwire-fullstack`.
 ## Configuration
 
 Every setting is read by `lib/app_config.rb`: first from the encrypted
-credentials (`bin/rails credentials:edit`, lower-case key, e.g.
-`smtp_password:`), then from the environment (`SMTP_PASSWORD`).
-Credentials win, so production secrets can live in either place.
-`.env.example` lists every key; dotenv loads `.env` in development and test only.
+credentials (lower-case key, e.g. `smtp_password:`), then from the
+environment (`SMTP_PASSWORD`). Credentials win, so production secrets can
+live in either place. `.env.example` lists every key; dotenv loads `.env` in
+development and test only.
+
+ENV alone is the default (nothing to decrypt, works on a fresh clone). To
+keep secrets in encrypted credentials instead:
+
+1. `bin/rails credentials:edit` creates `config/credentials.yml.enc` (commit
+   it) and `config/master.key` (gitignored: store it in your password
+   manager, never commit it).
+2. In `.kamal/secrets`, uncomment `RAILS_MASTER_KEY`; add it to
+   `env.secret` in `config/deploy.yml`.
+3. A `secret_key_base:` in credentials is used only when `SECRET_KEY_BASE` is
+   unset.
 
 Derived secrets need no setup: token peppers, Active Record encryption keys
 (2FA secrets) and the API's JWT signing key all come from `secret_key_base`
@@ -101,7 +130,18 @@ and `job` (`bin/jobs`: Solid Queue workers, the recurring daily cleanup,
 mail). kamal-proxy terminates TLS and health-checks `/up`.
 
 1. Replace the `<PLACEHOLDERS>` in `config/deploy.yml` (hosts, domain, registry, S3, SMTP).
-2. Export the secrets listed in `.kamal/secrets` (or wire a password-manager adapter). `RAILS_MASTER_KEY` comes from `config/master.key`, which is not committed: keep it somewhere safe.
+2. Export the secrets listed in `.kamal/secrets` (or wire a password-manager adapter):
+
+   | Variable | Needed | What |
+   |---|---|---|
+   | `KAMAL_REGISTRY_PASSWORD` | yes | registry token for `registry.username` in `deploy.yml` |
+   | `SECRET_KEY_BASE` | yes | `bin/rails secret`, once. It keys sessions, tokens, the API JWT and 2FA encryption: changing it signs everyone out and makes stored 2FA secrets unreadable |
+   | `DATABASE_URL` | yes | e.g. `postgres://app:<pw>@rails-hotwire-fullstack-db:5432/app` |
+   | `POSTGRES_PASSWORD` | with the `db` accessory | the password in `DATABASE_URL` |
+   | `S3_ACCESS_KEY`, `S3_SECRET_KEY` | yes (`STORAGE_SERVICE: s3`) | uploads bucket |
+   | `SMTP_USERNAME`, `SMTP_PASSWORD` | for email | invites, resets, verification |
+   | `SENTRY_DSN`, `MIDTRANS_SERVER_KEY` | optional | leave unset to switch off |
+   | `RAILS_MASTER_KEY` | only with credentials | see Configuration |
 3. Create the database: a managed Postgres (set `DATABASE_URL`), or the `db` accessory in `deploy.yml`.
 4. `bin/kamal setup` the first time, `bin/kamal deploy` after that.
 5. Create the first admin: `bin/kamal app exec "bin/rails db:seed"` with `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD` set.
